@@ -56,6 +56,8 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Все данные защищены и конфиденциальны",
       copied: "Скопировано: ",
+      snd_on: "🔊 Звуки iOS 27 ВКЛ", snd_off: "🔇 Звуки ВЫКЛ",
+      th_day: "☀ Дневная тема", th_night: "☾ Ночная тема",
       cats: { all: "Все", mod: "Модерация", cfg: "Медиа", prof: "Профиль", eco: "Экономика", fun: "РП и Фан", win: "Зима" },
       rank: (r) => (r === 0 ? "Все" : `Ранг ${r}+`),
     },
@@ -105,6 +107,8 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Barcha ma'lumotlar himoyalangan va maxfiy",
       copied: "Nusxalandi: ",
+      snd_on: "🔊 iOS 27 tovushlar YOQILDI", snd_off: "🔇 Tovushlar O'CHIRILDI",
+      th_day: "☀ Kunduzgi mavzu", th_night: "☾ Tungi mavzu",
       cats: { all: "Barchasi", mod: "Moderatsiya", cfg: "Media", prof: "Profil", eco: "Iqtisod", fun: "RP/Fan", win: "Qish" },
       rank: (r) => (r === 0 ? "Barcha" : `${r}+ daraja`),
     },
@@ -154,6 +158,8 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 All data is protected and private",
       copied: "Copied: ",
+      snd_on: "🔊 iOS 27 Sounds ON", snd_off: "🔇 Sounds OFF",
+      th_day: "☀ Day theme", th_night: "☾ Night theme",
       cats: { all: "All", mod: "Moderation", cfg: "Media", prof: "Profile", eco: "Economy", fun: "RP & Fun", win: "Winter" },
       rank: (r) => (r === 0 ? "All" : `Rank ${r}+`),
     },
@@ -234,6 +240,7 @@
       try { document.execCommand("copy"); } catch {} ta.remove();
     }
     if (el) { el.classList.add("is-copied"); setTimeout(() => el.classList.remove("is-copied"), 900); }
+    sfx.play("connect");
     notify(I18N[lang].copied + clean);
   }
 
@@ -246,7 +253,11 @@
     try { localStorage.setItem("color-scheme", t); } catch {}
   };
   applyTheme(document.documentElement.dataset.theme || "dark");
-  $("#theme-toggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+  $("#theme-toggle")?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    notify(next === "light" ? I18N[lang].th_day : I18N[lang].th_night);
+  });
   addEventListener("storage", (e) => { if (e.key === "color-scheme" && e.newValue) applyTheme(e.newValue); });
 
   // Smooth #top scroll
@@ -396,7 +407,7 @@
   const dockLinks = $$("#scrub-tabbar a[data-tab-link]");
   const hdrLinks = $$('.nav-links a[href^="#"]');
   const sections = dockLinks.map((a) => document.getElementById(a.dataset.tabLink)).filter(Boolean);
-  let rafScroll = false;
+  let rafScroll = false, dockScrubbing = false;
   function syncScroll() {
     rafScroll = false;
     const y = scrollY;
@@ -404,7 +415,7 @@
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       spBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
     }
-    if (dock) {
+    if (dock && !dockScrubbing) {
       const threshold = innerWidth <= 820 ? 110 : 220;
       dock.classList.toggle("vv-dock-hide", y < threshold);
     }
@@ -414,13 +425,296 @@
     dockLinks.forEach((a) => {
       const on = a.dataset.tabLink === activeId;
       a.classList.toggle("active", on);
-      if (on && lens) { lens.style.inlineSize = `${a.offsetWidth}px`; lens.style.transform = `translateX(${a.offsetLeft}px)`; lens.style.opacity = "1"; }
+      if (on && lens && !dockScrubbing) { lens.style.inlineSize = `${a.offsetWidth}px`; lens.style.transform = `translateX(${a.offsetLeft}px)`; lens.style.opacity = "1"; }
     });
     hdrLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
   }
   addEventListener("scroll", () => { if (!rafScroll) { rafScroll = true; requestAnimationFrame(syncScroll); } }, { passive: true });
   addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
   syncScroll();
+
+  // Gemini Studio iOS 27 Liquid Glass Audio Engine (0ms latency pre-rendered AudioBuffers)
+  const SFX_RECIPE = {
+    tap:     { d: 42,  g: 0.52, tr: [3000, 0.22, 3.5], ps: [[1400, 820, 0.65, 20, 0]] },
+    primary: { d: 125, g: 0.62, tr: [2200, 0.18, 6.0], ps: [[523.25, 1046.5, 0.8, 90, 0], [659.25, 1318.5, 0.5, 75, 15]] },
+    toggle:  { d: 52,  g: 0.48, tr: [4200, 0.30, 2.0], ps: [[1850, 950, 0.7, 25, 0]] },
+    connect: { d: 235, g: 0.65, tr: [2600, 0.15, 8.0], ps: [[523.25, 523.25, 0.6, 120, 0], [659.25, 659.25, 0.7, 140, 60], [783.99, 1567.98, 0.9, 180, 120]] },
+  };
+  let soundOn = (() => { try { return localStorage.getItem("vv_sound") !== "off"; } catch { return true; } })();
+  const sfx = (() => {
+    let ctx = null, bufs = {};
+    const build = (spec) => {
+      const sr = ctx.sampleRate, n = Math.ceil((spec.d / 1000) * sr);
+      const ab = ctx.createBuffer(1, n, sr), ch = ab.getChannelData(0);
+      if (spec.tr) {
+        const [tf, ta, tdMs] = spec.tr, td = tdMs / 1000;
+        let seed = 1337;
+        for (let i = 0; i < Math.min(n, Math.ceil(td * 6 * sr)); i++) {
+          const t = i / sr; seed = (seed * 16807) % 2147483647;
+          const ns = (seed / 1073741823.5) - 1;
+          const env = Math.sin(Math.min(1, t / 0.0008) * Math.PI * 0.5) * Math.exp(-t / td);
+          ch[i] += (Math.sin(6.283185 * tf * t) * 0.72 + ns * 0.28) * env * ta;
+        }
+      }
+      for (const [f0, f1, amp, decMs, delMs] of spec.ps) {
+        const dec = decMs / 1000, st = Math.floor((delMs / 1000) * sr);
+        let ph = 0;
+        for (let i = st; i < n; i++) {
+          const t = (i - st) / sr, u = Math.min(1, t / (dec * 2.5));
+          ph += (6.283185 * f0 * Math.pow(f1 / f0, u)) / sr;
+          const env = Math.min(1, t / 0.0022) * Math.exp(-t / dec);
+          ch[i] += (Math.sin(ph) * 0.92 + Math.sin(ph * 2.003) * 0.08 * Math.exp(-t / (dec * 0.45))) * env * amp;
+        }
+      }
+      let pk = 0.001; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(ch[i]));
+      const sc = (0.34 * spec.g) / pk, fd = Math.min(n, Math.floor(0.005 * sr));
+      for (let i = 0; i < n; i++) {
+        let v = Math.tanh(ch[i] * sc * 1.15);
+        if (i >= n - fd) v *= (n - 1 - i) / fd;
+        ch[i] = v;
+      }
+      return ab;
+    };
+    return {
+      play(name = "tap") {
+        if (!soundOn) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          if (!ctx) ctx = new AC();
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          if (!bufs[name] && SFX_RECIPE[name]) bufs[name] = build(SFX_RECIPE[name]);
+          if (!bufs[name]) return;
+          const src = ctx.createBufferSource();
+          src.buffer = bufs[name];
+          src.connect(ctx.destination);
+          src.start();
+        } catch {}
+      },
+    };
+  })();
+
+  const soundBtn = $("#sound-toggle");
+  const syncSoundBtn = () => {
+    if (!soundBtn) return;
+    soundBtn.classList.toggle("is-muted", !soundOn);
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  };
+  syncSoundBtn();
+  soundBtn?.addEventListener("click", () => {
+    soundOn = !soundOn;
+    try { localStorage.setItem("vv_sound", soundOn ? "on" : "off"); } catch {}
+    syncSoundBtn();
+    if (soundOn) sfx.play("toggle");
+    notify(soundOn ? I18N[lang].snd_on : I18N[lang].snd_off);
+  });
+
+  // iOS 27 Liquid Glass Visual Tap Ripple + Micro-Spark Burst (60fps GPU, auto-cleaned)
+  const spawnTapFx = (x, y, isGold) => {
+    if (reduceMotion || document.documentElement.dataset.motion === "quiet" || (!x && !y)) return;
+    const host = document.createElement("span");
+    host.className = "vv-tap-fx" + (isGold ? " is-gold" : "");
+    host.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    const ring = document.createElement("span");
+    ring.className = "vv-tap-ring";
+    host.appendChild(ring);
+    const cnt = isGold ? 6 : 4;
+    for (let i = 0; i < cnt; i++) {
+      const sp = document.createElement("span");
+      sp.className = "vv-tap-spark" + (i % 2 ? " s-ice" : "");
+      const ang = (6.283185 * i) / cnt + (Math.random() - 0.5) * 0.45;
+      const dist = (isGold ? 24 : 18) + Math.random() * 14;
+      sp.style.setProperty("--dx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+      sp.style.setProperty("--dy", `${(Math.sin(ang) * dist).toFixed(1)}px`);
+      host.appendChild(sp);
+    }
+    document.body.appendChild(host);
+    setTimeout(() => host.remove(), 450);
+  };
+
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest("button, a, .cat-pill, .cmd-card, summary, .task-check-wrap");
+    if (!el) return;
+    const isPrimary = !!el.closest(".btn-gold, .vv-vpn-cta");
+    const isToggle = !!el.closest("#theme-toggle, #sound-toggle, .lang-btn, .cat-pill, .task-check-wrap");
+    if (el.id !== "sound-toggle" && !el.matches(".cmd-card, .copy-inline")) {
+      sfx.play(isPrimary ? "primary" : (isToggle ? "toggle" : "tap"));
+    }
+    spawnTapFx(e.clientX, e.clientY, isPrimary);
+    if (navigator.vibrate) try { navigator.vibrate(isPrimary ? 14 : 7); } catch {}
+  }, { passive: true });
+
+  // iOS 27 Liquid Glass Button Scrubbing ("перемотка кнопок") — Floating Dock, Language Seg & Category Pills
+  if (dock && lens) {
+    const dockItems = $$("#scrub-tabbar > a, #scrub-tabbar > .tb-top");
+    let pid = null, startX = 0, moved = false, hoverItem = null, suppressClick = false;
+    const pickItem = (cx) => {
+      let best = dockItems[0], bestD = Infinity;
+      for (const it of dockItems) {
+        const r = it.getBoundingClientRect();
+        const d = Math.abs(cx - (r.left + r.width / 2));
+        if (d < bestD) { bestD = d; best = it; }
+      }
+      return best;
+    };
+    const paintLens = (cx, it) => {
+      const dr = dock.getBoundingClientRect();
+      const w = it.offsetWidth;
+      const minX = 5, maxX = Math.max(minX, dr.width - w - 5);
+      let raw = cx - dr.left - w / 2;
+      if (raw < minX) raw = minX + (raw - minX) * 0.25;
+      else if (raw > maxX) raw = maxX + (raw - maxX) * 0.25;
+      lens.style.inlineSize = `${w}px`;
+      lens.style.transform = `translate3d(${raw.toFixed(1)}px, 0, 0) scaleY(1.16)`;
+      lens.style.opacity = "1";
+    };
+    dock.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      pid = e.pointerId; startX = e.clientX; moved = false; hoverItem = pickItem(e.clientX);
+      try { dock.setPointerCapture(pid); } catch {}
+    });
+    dock.addEventListener("pointermove", (e) => {
+      if (pid === null || e.pointerId !== pid) return;
+      if (!moved && Math.abs(e.clientX - startX) < 6) return;
+      if (!moved) {
+        moved = true; dockScrubbing = true;
+        dock.classList.add("is-scrubbing"); lens.classList.add("is-scrubbing");
+      }
+      const it = pickItem(e.clientX);
+      paintLens(e.clientX, it);
+      if (it !== hoverItem) {
+        hoverItem?.classList.remove("is-scrub-hover");
+        hoverItem = it;
+        hoverItem.classList.add("is-scrub-hover");
+        sfx.play("toggle");
+        if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
+        const lbl = hoverItem.id === "tb-top" ? "↑ Top" : hoverItem.textContent.trim();
+        const isl = $("#dynamic-island"), txt = $("#island-text");
+        if (isl && txt) { txt.textContent = `✦ ${lbl}`; isl.classList.add("island-active"); }
+      }
+    });
+    const endDockScrub = (commit) => {
+      if (pid === null) return;
+      const wasMoved = moved, target = hoverItem;
+      pid = null; moved = false; dockScrubbing = false;
+      dock.classList.remove("is-scrubbing"); lens.classList.remove("is-scrubbing");
+      dockItems.forEach((it) => it.classList.remove("is-scrub-hover"));
+      if (wasMoved && target) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 120);
+        lens.style.inlineSize = `${target.offsetWidth}px`;
+        lens.style.transform = `translateX(${target.offsetLeft}px)`;
+        if (commit) {
+          sfx.play("tap");
+          if (target.id === "tb-top") {
+            scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          } else {
+            const href = target.getAttribute("href") || "";
+            if (href.startsWith("#")) {
+              const sec = document.querySelector(href);
+              if (sec) sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+            } else if (href) {
+              location.href = href;
+            }
+          }
+        }
+        clearTimeout(islandTimer);
+        islandTimer = setTimeout(() => {
+          $("#dynamic-island")?.classList.remove("island-active");
+          const txt = $("#island-text"); if (txt) txt.textContent = I18N[lang].hero_pill;
+        }, 1200);
+      }
+    };
+    dock.addEventListener("pointerup", () => endDockScrub(true));
+    dock.addEventListener("pointercancel", () => endDockScrub(false));
+    dock.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
+  // iOS 27 Language Segmented Scrubbing (RU · UZ · EN)
+  const langSeg = $("#lang-seg");
+  if (langSeg && langThumb) {
+    const langs = ["ru", "uz", "en"];
+    let lpid = null, lStart = 0, lMoved = false, lIdx = langs.indexOf(lang), lBlock = false;
+    langSeg.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      lpid = e.pointerId; lStart = e.clientX; lMoved = false; lIdx = Math.max(0, langs.indexOf(lang));
+      try { langSeg.setPointerCapture(lpid); } catch {}
+    });
+    langSeg.addEventListener("pointermove", (e) => {
+      if (lpid === null || e.pointerId !== lpid) return;
+      if (!lMoved && Math.abs(e.clientX - lStart) < 5) return;
+      if (!lMoved) { lMoved = true; langSeg.classList.add("is-scrubbing"); }
+      const r = langSeg.getBoundingClientRect();
+      const cell = Math.max(1, (r.width - 6) / 3);
+      let px = e.clientX - r.left - 3 - cell / 2;
+      px = Math.max(-4, Math.min(cell * 2 + 4, px));
+      langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.14)`;
+      const idx = Math.max(0, Math.min(2, Math.floor((e.clientX - r.left - 3) / cell)));
+      if (idx !== lIdx) {
+        lIdx = idx;
+        sfx.play("toggle");
+        if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
+        applyLang(langs[idx]);
+        langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.14)`;
+      }
+    });
+    const endLang = () => {
+      if (lpid === null) return;
+      const was = lMoved; lpid = null; lMoved = false;
+      langSeg.classList.remove("is-scrubbing");
+      if (was) {
+        lBlock = true; setTimeout(() => { lBlock = false; }, 100);
+        langThumb.style.transform = `translateX(${Math.max(0, langs.indexOf(lang)) * 100}%)`;
+      }
+    };
+    langSeg.addEventListener("pointerup", endLang);
+    langSeg.addEventListener("pointercancel", endLang);
+    langSeg.addEventListener("click", (e) => { if (lBlock) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
+  // iOS 27 Category Pills Finger-Scrubbing
+  if (catBox) {
+    let cpid = null, cStart = 0, cMoved = false, cLast = "";
+    catBox.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      cpid = e.pointerId; cStart = e.clientX; cMoved = false; cLast = cat;
+    });
+    catBox.addEventListener("pointermove", (e) => {
+      if (cpid === null || e.pointerId !== cpid || !e.buttons) return;
+      if (!cMoved && Math.abs(e.clientX - cStart) < 10) return;
+      cMoved = true;
+      const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".cat-pill");
+      if (!hit || !catBox.contains(hit)) return;
+      const idx = Array.from(catBox.children).indexOf(hit);
+      const keys = Object.keys(I18N[lang].cats);
+      const k = keys[idx];
+      if (k && k !== cLast) {
+        cLast = k; cat = k;
+        sfx.play("toggle");
+        if (navigator.vibrate) try { navigator.vibrate(5); } catch {}
+        Array.from(catBox.children).forEach((b, i) => b.setAttribute("aria-selected", String(keys[i] === cat)));
+        filterCmds();
+      }
+    });
+    const endCat = () => { cpid = null; cMoved = false; };
+    addEventListener("pointerup", endCat, { passive: true });
+    addEventListener("pointercancel", endCat, { passive: true });
+  }
+
+  // iOS 27 Liquid Glass Specular Pointer Highlight on Desktop
+  if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".lg-glass, .surface, .vpn-plat-card").forEach((box) => {
+      box.classList.add("lg-specular");
+      let rafL = 0, lx = 50, ly = 50;
+      const paint = () => { rafL = 0; box.style.setProperty("--lx", `${lx}%`); box.style.setProperty("--ly", `${ly}%`); };
+      box.addEventListener("pointermove", (e) => {
+        const r = box.getBoundingClientRect();
+        lx = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
+        ly = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
+        if (!rafL) rafL = requestAnimationFrame(paint);
+      }, { passive: true });
+    });
+  }
 
   // Lightweight GPU 3D Hover Tilt for Cards (Desktop pointer only, 0 mobile cost)
   if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
