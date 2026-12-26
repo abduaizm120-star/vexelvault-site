@@ -547,6 +547,8 @@
   // iOS 27 Liquid Glass Button Scrubbing ("перемотка кнопок") — Floating Dock, Language Seg & Category Pills
   if (dock && lens) {
     const dockItems = $$("#scrub-tabbar > a, #scrub-tabbar > .tb-top");
+    dockItems.forEach((it) => it.setAttribute("draggable", "false"));
+    dock.addEventListener("dragstart", (e) => e.preventDefault());
     let pid = null, startX = 0, moved = false, hoverItem = null, suppressClick = false;
     const pickItem = (cx) => {
       let best = dockItems[0], bestD = Infinity;
@@ -571,13 +573,13 @@
     dock.addEventListener("pointerdown", (e) => {
       if (e.button > 0) return;
       pid = e.pointerId; startX = e.clientX; moved = false; hoverItem = pickItem(e.clientX);
-      try { dock.setPointerCapture(pid); } catch {}
     });
-    dock.addEventListener("pointermove", (e) => {
+    addEventListener("pointermove", (e) => {
       if (pid === null || e.pointerId !== pid) return;
       if (!moved && Math.abs(e.clientX - startX) < 6) return;
       if (!moved) {
         moved = true; dockScrubbing = true;
+        try { dock.setPointerCapture(pid); } catch {}
         dock.classList.add("is-scrubbing"); lens.classList.add("is-scrubbing");
       }
       const it = pickItem(e.clientX);
@@ -593,10 +595,11 @@
         if (isl && txt) { txt.textContent = `✦ ${lbl}`; isl.classList.add("island-active"); }
       }
     });
-    const endDockScrub = (commit) => {
-      if (pid === null) return;
-      const wasMoved = moved, target = hoverItem;
+    const endDockScrub = (e, commit) => {
+      if (pid === null || (e && e.pointerId !== pid)) return;
+      const curPid = pid, wasMoved = moved, target = hoverItem;
       pid = null; moved = false; dockScrubbing = false;
+      try { if (dock.hasPointerCapture(curPid)) dock.releasePointerCapture(curPid); } catch {}
       dock.classList.remove("is-scrubbing"); lens.classList.remove("is-scrubbing");
       dockItems.forEach((it) => it.classList.remove("is-scrub-hover"));
       if (wasMoved && target) {
@@ -625,8 +628,8 @@
         }, 1200);
       }
     };
-    dock.addEventListener("pointerup", () => endDockScrub(true));
-    dock.addEventListener("pointercancel", () => endDockScrub(false));
+    addEventListener("pointerup", (e) => endDockScrub(e, true));
+    addEventListener("pointercancel", (e) => endDockScrub(e, false));
     dock.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 
@@ -638,12 +641,14 @@
     langSeg.addEventListener("pointerdown", (e) => {
       if (e.button > 0) return;
       lpid = e.pointerId; lStart = e.clientX; lMoved = false; lIdx = Math.max(0, langs.indexOf(lang));
-      try { langSeg.setPointerCapture(lpid); } catch {}
     });
-    langSeg.addEventListener("pointermove", (e) => {
+    addEventListener("pointermove", (e) => {
       if (lpid === null || e.pointerId !== lpid) return;
       if (!lMoved && Math.abs(e.clientX - lStart) < 5) return;
-      if (!lMoved) { lMoved = true; langSeg.classList.add("is-scrubbing"); }
+      if (!lMoved) {
+        lMoved = true; langSeg.classList.add("is-scrubbing");
+        try { langSeg.setPointerCapture(lpid); } catch {}
+      }
       const r = langSeg.getBoundingClientRect();
       const cell = Math.max(1, (r.width - 6) / 3);
       let px = e.clientX - r.left - 3 - cell / 2;
@@ -658,17 +663,18 @@
         langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.14)`;
       }
     });
-    const endLang = () => {
-      if (lpid === null) return;
-      const was = lMoved; lpid = null; lMoved = false;
+    const endLang = (e) => {
+      if (lpid === null || (e && e.pointerId !== lpid)) return;
+      const curPid = lpid, was = lMoved; lpid = null; lMoved = false;
+      try { if (langSeg.hasPointerCapture(curPid)) langSeg.releasePointerCapture(curPid); } catch {}
       langSeg.classList.remove("is-scrubbing");
       if (was) {
         lBlock = true; setTimeout(() => { lBlock = false; }, 100);
         langThumb.style.transform = `translateX(${Math.max(0, langs.indexOf(lang)) * 100}%)`;
       }
     };
-    langSeg.addEventListener("pointerup", endLang);
-    langSeg.addEventListener("pointercancel", endLang);
+    addEventListener("pointerup", endLang);
+    addEventListener("pointercancel", endLang);
     langSeg.addEventListener("click", (e) => { if (lBlock) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 
