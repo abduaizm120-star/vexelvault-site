@@ -174,7 +174,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px var(--rim), var(--shadow);
     -webkit-backdrop-filter: blur(22px) saturate(155%);
     backdrop-filter: blur(22px) saturate(155%);
-    transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.24s var(--spring);
+    transition: transform 0.26s var(--spring);
   }
   html[data-theme="light"] .lg-glass {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px var(--rim), var(--shadow);
@@ -184,15 +184,17 @@
     border: 1px solid var(--rim-soft);
     border-radius: var(--radius-lg);
     contain: layout style;
-    transition: transform 0.26s var(--spring), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    transition: transform 0.28s var(--spring), border-color 0.2s var(--ease);
   }
   .surface:hover { border-color: var(--rim-strong); }
 
-  .lg-press { transition: transform 0.24s var(--spring), background-color 0.2s, filter 0.2s, border-color 0.2s; }
+  .lg-press { transition: transform 0.26s var(--spring), filter 0.2s, border-color 0.2s; }
   @media (hover: hover) {
-    html:not([data-motion="quiet"]) .lg-press:hover { transform: translateY(-1.5px); filter: brightness(1.04); }
+    html:not([data-motion="quiet"]) .lg-press:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    html:not([data-motion="quiet"]) .surface:hover { transform: translateY(-3px); }
+    html:not([data-motion="quiet"]) .vpn-plat-card:hover { transform: translateY(-3px); border-color: var(--rim-strong); }
   }
-  html:not([data-motion="quiet"]) .lg-press:active { transform: scale(0.96); }
+  html:not([data-motion="quiet"]) .lg-press:active { transform: scale(0.955); }
 
   /* Header Dock */
   .dock-wrap {
@@ -247,6 +249,7 @@
 
   /* Buttons */
   .btn {
+    position: relative; overflow: hidden;
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     padding: 12px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
     letter-spacing: -0.01em; border: 0; cursor: pointer; user-select: none;
@@ -255,6 +258,15 @@
     background: linear-gradient(135deg, var(--gold-hi), var(--gold));
     color: var(--gold-ink);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  }
+  .btn-gold::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.34) 50%, transparent 75%);
+    transform: translateX(-130%); opacity: 0;
+    transition: transform 0.55s var(--ease), opacity 0.2s;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="quiet"]) .btn-gold:hover::after { transform: translateX(130%); opacity: 1; }
   }
   html[data-theme="light"] .btn-gold { box-shadow: 0 10px 22px rgba(29, 78, 216, 0.24); }
   .btn-glass { color: var(--text); }
@@ -362,6 +374,7 @@
   .vpn-plat-card {
     padding: 18px; border-radius: 20px; background: var(--input-bg); border: 1px solid var(--rim-soft);
     display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    transition: transform 0.28s var(--spring), border-color 0.2s var(--ease);
   }
   .vpn-plat-top { display: flex; align-items: center; gap: 12px; }
   .vpn-plat-top h3 { font-size: 1rem; letter-spacing: -0.02em; }
@@ -537,12 +550,36 @@
     border: 1px solid var(--rim); background: var(--btn-ghost); color: var(--gold); cursor: pointer; font-weight: 800;
   }
 
-  /* Lightbox Dialog */
+  /* Lightbox Dialog — Smooth Top-Layer Entry/Exit */
   .card-dialog {
     padding: 16px; border-radius: 26px; inline-size: min(900px, 94vw); max-block-size: 92dvh;
     color: var(--text); margin: auto; border: 1px solid var(--rim); background: var(--card-solid);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.26s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
   }
-  .card-dialog::backdrop { background: rgba(4, 8, 16, 0.72); backdrop-filter: blur(8px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-dialog { transform: translateY(12px) scale(0.95); }
+    .card-dialog[open] { transform: translateY(0) scale(1); }
+    @starting-style { .card-dialog[open] { transform: translateY(14px) scale(0.94); } }
+  }
+  .card-dialog[open] { opacity: 1; }
+  @starting-style { .card-dialog[open] { opacity: 0; } }
+  .card-dialog:not([open]) { display: none; }
+  .card-dialog::backdrop {
+    background: rgba(4, 8, 16, 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.24s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+  .card-dialog[open]::backdrop { background: rgba(4, 8, 16, 0.72); backdrop-filter: blur(8px); }
+  @starting-style { .card-dialog[open]::backdrop { background: rgba(4, 8, 16, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .card-dialog, .card-dialog::backdrop { transition-duration: 0.1s; }
+  }
   .dlg-head { display: flex; align-items: center; justify-content: space-between; margin-block-end: 12px; gap: 12px; }
   .dlg-head h3 { font-size: 1.08rem; }
   .cc-close {
@@ -560,6 +597,70 @@
     opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.26s var(--spring);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Zero-Lag Compositor Animations (transform + opacity only!) */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes vv-rise {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes vv-dot-breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.48; transform: scale(0.82); }
+    }
+    @keyframes vv-orb-a {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(28px, 18px, 0); }
+    }
+    @keyframes vv-orb-b {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-24px, -16px, 0); }
+    }
+    @keyframes vv-emblem-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes vv-faq-in {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    html:not([data-motion="quiet"]) .status-dot { animation: vv-dot-breathe 2.6s ease-in-out infinite; }
+    html:not([data-motion="quiet"]) .hero-emblem-wrap { animation: vv-rise 0.52s var(--ease) backwards; }
+    html:not([data-motion="quiet"]) .status-pill { animation: vv-rise 0.52s var(--ease) 0.05s backwards; }
+    html:not([data-motion="quiet"]) .hero-title { animation: vv-rise 0.58s var(--ease) 0.1s backwards; }
+    html:not([data-motion="quiet"]) .hero-sub { animation: vv-rise 0.58s var(--ease) 0.15s backwards; }
+    html:not([data-motion="quiet"]) .hero-actions { animation: vv-rise 0.58s var(--ease) 0.2s backwards; }
+    html:not([data-motion="quiet"]) .metric-ribbon { animation: vv-rise 0.58s var(--ease) 0.25s backwards; }
+    html:not([data-motion="quiet"]) .surface-frame { animation: vv-rise 0.65s var(--ease) 0.3s backwards; }
+    html:not([data-motion="quiet"]) .faq-item[open] p { animation: vv-faq-in 0.24s var(--ease); }
+
+    @media (min-width: 821px) {
+      html:not([data-motion="quiet"]) .orb-1 { animation: vv-orb-a 18s ease-in-out infinite; }
+      html:not([data-motion="quiet"]) .orb-2 { animation: vv-orb-b 22s ease-in-out infinite; }
+      html:not([data-motion="quiet"]) .hero-emblem { animation: vv-emblem-float 5.2s ease-in-out infinite; }
+    }
+
+    /* Native Scroll-Driven Compositor Reveals (Zero JS overhead!) */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes vv-scroll-reveal {
+        from { opacity: 0; transform: translateY(20px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      html:not([data-motion="quiet"]) :is(.vpn-showcase, .card-shot, .feat-card, .bento-card, .tasks-shell, .faq-item) {
+        animation: vv-scroll-reveal linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 34%;
+      }
+    }
+
+    /* IntersectionObserver fallback class for browsers without scroll-driven animations */
+    .vv-reveal-init { opacity: 0; transform: translateY(18px) scale(0.985); }
+    .vv-reveal-init.vv-in {
+      opacity: 1; transform: translateY(0) scale(1);
+      transition: opacity 0.48s var(--ease), transform 0.54s var(--ease);
+    }
+  }
 }
 
 @media (max-width: 820px) {

@@ -422,6 +422,25 @@
   addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
   syncScroll();
 
+  // Scroll-reveal fallback ONLY when native CSS view() timeline is unsupported
+  if (!reduceMotion && !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") && "IntersectionObserver" in window) {
+    const targets = $$(".vpn-showcase, .card-shot, .feat-card, .bento-card, .tasks-shell, .faq-item");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("vv-in");
+          io.unobserve(e.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    for (const el of targets) {
+      if (el.getBoundingClientRect().top > innerHeight * 0.92) {
+        el.classList.add("vv-reveal-init");
+        io.observe(el);
+      }
+    }
+  }
+
   // Single 30 FPS Adaptive Crystal Snow Engine
   const cv = $("#vv-snow-crystal");
   if (cv && !reduceMotion && !saveData) {
