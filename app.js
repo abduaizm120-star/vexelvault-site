@@ -1,1 +1,513 @@
-(()=>{"use strict";if("TelegramWebviewProxy"in window||/(?:tgWebAppData|tgWebAppPlatform|tgWebAppVersion)=/.test(location.search+location.hash)){const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js",t.async=!0,t.onload=()=>{try{window.Telegram?.WebApp?.ready(),window.Telegram?.WebApp?.expand()}catch{}},document.head.appendChild(t)}const R=navigator.connection||navigator.mozConnection||navigator.webkitConnection,vt=!!(R&&(R.saveData||/(slow-2g|2g|3g)/i.test(R.effectiveType||""))),bt=!!(navigator.deviceMemory&&navigator.deviceMemory<=2||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4&&window.matchMedia("(max-width: 860px), (pointer: coarse)").matches),f=vt||bt;f&&(document.documentElement.dataset.perf="lite");const d={ru:{nav_cards:"Карточки",nav_feat:"Возможности",nav_uni:"Вселенная",nav_setup:"Задачи",nav_cmds:"Команды",nav_faq:"FAQ",hero_pill:"❄️ VEXELVAULT · ЗИМА 2027",hero_h1_a:"Чистый, плавный и чёткий",hero_h1_b:"чат-менеджер для Telegram",hero_sub:"Минималистичные карточки «кто я», «кто ты», «стата» и «топ» с фото группы, быстрый /music в настоящий MP3, автоскачивание видео из 11 соцсетей с удалением ссылок и надёжная защита чата.",cta_add:"Добавить в группу",cta_cards:"Смотреть карточки",cta_tasks:"Задачи запуска",cta_open:"@vexel_cm_bot ↗",kpi_cmds:"команд без «/»",kpi_mp4:"плавный faststart MP4",kpi_dl:"соцсетей автовидео",kpi_lang:"полный перевод",cards_eye:"КАРТОЧКИ VEXELVAULT",cards_h2:"Кто я, кто ты, стата и топ — в новом стиле",cards_desc:"Реальные превью прямо из генератора бота: тёмная хвоя, тёплое шампань-золото, чистый белый, фото группы и логотип VexelVault. Нажмите на любую карточку, чтобы открыть превью.",shot_me:"КТО Я · ПРОФИЛЬ",shot_you:"КТО ТЫ · OWNER",shot_stats:"СТАТА · ЗАЩИТА 2×4",shot_top:"ТОП АКТИВНОСТИ",shot_media:"AUTO-MEDIA · 11 ПЛОЩАДОК",shot_music:"/MUSIC · MP3 STUDIO",shot_shield:"SHIELD · АВТОЗАКРЕП",dlg_copy_btn:"Скопировать команду",feat_eye:"ВОЗМОЖНОСТИ",feat_h2:"Всё нужное — быстро и без лишнего шума",feat_desc:"Оптимизированный движок (uvloop + orjson + LRU/SQLite-кэш): 99 из 113 команд отвечают быстрее 100 мс.",fv1_t:"Видео без ссылок",fv1_p:"TikTok (+фото), Instagram, YouTube Shorts, X, Pinterest, Reddit и ещё 5 площадок.",fv2_t:"/music — настоящий MP3",fv2_p:"Обход 403, резерв SoundCloud, теги ID3, обложка и вечные кнопки вариантов.",fv3_t:"Защита и автозакреп",fv3_p:"Точные ранги (TG-админ = 1, автоснятие) и правила, которые держатся в закрепе.",b4_t:"Отсчёт 2027, адвент и цитаты",b4_p:"Живой таймер до 2027 года, ежедневный подарок (75–200 валюты), опросы, викторины, напоминания (SQLite) и минималистичные PNG-цитаты.",cd_short:"До 2027:",cd_happy:"С Новым 2027 годом!",b5_t:"Панель в ЛС, слоумод и импорт JSON",b5_p:"Пресеты защиты, своя валюта, приветствие на RU/UZ/EN с живым переключением прямо под карточкой, слоумод и перенос настроек через JSON.",uni_eye:"ЭКОСИСТЕМА · БОТЫ 2027",uni_h2:"Вселенная VexelVault",uni_desc:"Единая семья наших Telegram-ботов: флагманский чат-менеджер уже работает 24/7, новые проекты готовятся к запуску.",u1_t:"VexelVault | Чат-менеджер",u1_p:"Флагманский менеджер групп: 85+ команд без слэша, плавные MP4-карточки (кто я, кто ты, стата, топ), быстрый /music MP3, автоскачивание видео из 11 соцсетей и автозакреп правил на RU / UZ / EN.",u1_open:"Открыть бота ↗",u1_add:"В группу",uni_soon:"СКОРО",u2_t:"VexelVault Media",u2_sub:"В разработке · 2027",u2_p:"Отдельный скоростной бот для пакетной загрузки видео, фотоальбомов и аудио в максимальном качестве прямо в ЛС.",u3_t:"VexelVault Hub",u3_sub:"В разработке · 2027",u3_p:"Единый центр новых ботов, Mini App-инструментов и полезных сервисов экосистемы VexelVault.",setup_eye:"ПЛАВНЫЕ ЗАДАЧИ",setup_h2:"Чек-лист запуска за 3 шага",setup_desc:"Отмечайте выполненные задачи — прогресс плавно заполняется и сохраняется в браузере.",tasks_idle:"Готово к запуску",tasks_prog:t=>`Выполнено ${t} из 3`,tasks_all:"Все 3 задачи готовы! 🎉",tasks_hint:"Нажмите на задачу, чтобы отметить её выполненной",tasks_reset:"Сбросить",s1_t:"01 · Добавьте бота в группу",s1_p:"Выдайте права удаления, блокировки, закрепления и приглашения. Создатель автоматически получает ранг 5.",t1_act:"Добавить ↗",s2_t:"02 · Включите режим защиты",s2_p:"Откройте «Настройки в ЛС» или нажмите «Стандарт-защита». Автовидео и антиспам включаются в один клик.",s3_t:"03 · Закрепите правила и приветствие",s3_p:"Задайте RU/UZ/EN кнопки приветствия и включите «закрепить правила» для автоматического удержания закрепа.",cmd_eye:"СПРАВОЧНИК",cmd_h2:"Все команды с поиском",cmd_desc:"Нажмите на любую команду, чтобы скопировать. Работает без «/» или с «/», «!», «.».",cmd_search_lbl:"Поиск команд",cmd_ph:"Поиск: кто я, стата, /music, скачать, мут...",cmd_empty:"Ничего не найдено — попробуйте другой запрос.",faq_h2:"Частые вопросы",q0_t:"Почему карточки работают плавно даже на слабом интернете?",q0_p:"Каждая карточка кодируется в H.264 Main@L3.1 без B-кадров с movflags +faststart (обычно 35–65 КБ) и кэшируется по Telegram file_id — повторная отправка занимает доли секунды.",q1_t:"Как работают автозакреп правил и ранги TG-админов?",q1_p:"Любой TG-админ без явного ранга в БД автоматически получает «Младший модератор (1)», а при снятии прав в Telegram ранг сразу обнуляется. Команда «закрепить правила» держит правила в закрепе, даже если их снимут или удалят.",q2_t:"Как работает /music и кнопки «другие варианты»?",q2_p:"Отправьте /music название, ссылку или реплай — бот вернёт настоящий MP3 с обложкой и тегами ID3 (при блокировке 403 автоматически переключается на резерв/SoundCloud). Кнопки выбора вариантов сохраняются в SQLite и работают даже после перезапуска бота.",q3_t:"Как перенести настройки в другую группу?",q3_p:"В ЛС → Настройки → Пресеты нажмите «Экспорт JSON», затем в новой группе ответьте «импорт настроек» на этот файл.",footer_sub:"VexelVault · Winter 2027 · RU / UZ / EN",copied:"Скопировано: ",cats:{all:"Все",mod:"Модерация",cfg:"Настройка и Медиа",prof:"Профиль",eco:"Экономика",fun:"РП и Фан",win:"Зима и База"},rank:t=>t===0?"Все":`Ранг ${t}+`},uz:{nav_cards:"Kartalar",nav_feat:"Imkoniyatlar",nav_uni:"Olam",nav_setup:"Vazifalar",nav_cmds:"Buyruqlar",nav_faq:"FAQ",hero_pill:"❄️ VEXELVAULT · QISH 2027",hero_h1_a:"Toza, silliq va aniq",hero_h1_b:"Telegram chat menejeri",hero_sub:"Guruh rasmi bilan minimalist «kim man», «kim san», «statistika» va «top» kartalar, tezkor /music MP3, 11 ijtimoiy tarmoqdan video yuklash va ishonchli himoya.",cta_add:"Guruhga qo'shish",cta_cards:"Kartalarni ko'rish",cta_tasks:"Vazifalar",cta_open:"@vexel_cm_bot ↗",kpi_cmds:"buyruq «/» siz",kpi_mp4:"silliq faststart MP4",kpi_dl:"ta ijtimoiy tarmoq",kpi_lang:"to'liq tarjima",cards_eye:"VEXELVAULT KARTALARI",cards_h2:"Kim man, kim san, statistika va top",cards_desc:"Bot generatoridan olingan haqiqiy namunalar: to'q archa, shampan-oltin, toza oq, guruh rasmi va VexelVault logotipi. Kattalashtirish uchun kartani bosing.",shot_me:"KIM MAN · PROFIL",shot_you:"KIM SAN · OWNER",shot_stats:"STATISTIKA · HIMOYA 2×4",shot_top:"FAOLLAR TOPI",shot_media:"AUTO-MEDIA · 11 TARMOQ",shot_music:"/MUSIC · MP3 STUDIO",shot_shield:"SHIELD · AVTO-QADASH",dlg_copy_btn:"Buyruqdan nusxa olish",feat_eye:"IMKONIYATLAR",feat_h2:"Hammasi tez va ortiqcha shovqinsiz",feat_desc:"uvloop + orjson + kesh: 113 buyruqdan 99 tasi 100 ms dan tez javob beradi.",fv1_t:"Havolasiz videolar",fv1_p:"TikTok (+foto), Instagram, YouTube Shorts, X, Pinterest, Reddit va yana 5 tarmoq.",fv2_t:"/music — haqiqiy MP3",fv2_p:"403 cheklovini aylanish, SoundCloud zaxirasi, ID3 teglar va doimiy tugmalar.",fv3_t:"Himoya va avto-qadash",fv3_p:"Aniq darajalar (TG-admin = 1, avto-tozalash) va doim qadalib turadigan qoidalar.",b4_t:"2027 sanog'i, advent va iqtiboslar",b4_p:"Jonli sanoq, kunlik sovg'a, so'rovnoma, viktorina, eslatmalar va minimalist PNG iqtibos kartalari.",cd_short:"2027 gacha:",cd_happy:"Yangi 2027-yil muborak!",b5_t:"LS panel, sekin rejim va JSON import",b5_p:"Himoya presetlari, shaxsiy valyuta, RU/UZ/EN tugmali salomlashish va sozlamalarni ko'chirish.",uni_eye:"EKOTIZIM · BOTLAR 2027",uni_h2:"VexelVault olami",uni_desc:"Telegram botlarimizning yagona oilasi: asosiy chat menejer 24/7 ishlayapti, yangi loyihalar tez kunda.",u1_t:"VexelVault | Chat menejeri",u1_p:"Guruhlar uchun asosiy bot: 85+ buyruq, silliq MP4 kartalar (kim man, kim san, statistika, top), tezkor /music MP3, 11 tarmoqdan avtovideo va avto-qadash (RU / UZ / EN).",u1_open:"Botni ochish ↗",u1_add:"Guruhga",uni_soon:"TEZ KUNDA",u2_t:"VexelVault Media",u2_sub:"Ishlab chiqilmoqda · 2027",u2_p:"Video, foto albom va audioni maksimal sifatda LSda tezkor yuklab beruvchi alohida bot.",u3_t:"VexelVault Hub",u3_sub:"Ishlab chiqilmoqda · 2027",u3_p:"VexelVault ekotizimidagi yangi botlar, Mini App va foydali servislarning yagona markazi.",setup_eye:"SILLIQ VAZIFALAR",setup_h2:"3 qadamli ishga tushirish ro'yxati",setup_desc:"Bajarilgan vazifalarni belgilang — progress silliq to'ladi va brauzerda saqlanadi.",tasks_idle:"Boshlashga tayyor",tasks_prog:t=>`${t} / 3 bajarildi`,tasks_all:"Barcha 3 vazifa tayyor! 🎉",tasks_hint:"Bajarilganini belgilash uchun vazifani bosing",tasks_reset:"Tozalash",s1_t:"01 · Botni guruhga qo'shing",s1_p:"O'chirish, bloklash, qadash va taklif huquqlarini bering. Ega 5-darajani oladi.",t1_act:"Qo'shish ↗",s2_t:"02 · Himoya rejimini yoqing",s2_p:"LS sozlamalari yoki «Standart himoya» tugmasini bosing.",s3_t:"03 · Qoidalar va salomni qadang",s3_p:"RU/UZ/EN tugmalarini yoqing va «pin rules» bilan qoidalarni qadab qo'ying.",cmd_eye:"MA'LUMOTNOMA",cmd_h2:"Qidiruvli barcha buyruqlar",cmd_desc:"Istalgan buyruqni bosing — nusxalanadi.",cmd_search_lbl:"Buyruqlarni qidirish",cmd_ph:"Qidiruv: kim man, /music, yuklash, mut...",cmd_empty:"Hech narsa topilmadi.",faq_h2:"Ko'p beriladigan savollar",q0_t:"Nega kartalar sekin internetda ham silliq ishlaydi?",q0_p:"H.264 Main@L3.1 +faststart (35–65 KB) va Telegram file_id kesh — qayta yuborish bir zumda.",q1_t:"Avto-qadash va TG-admin darajalari qanday ishlaydi?",q1_p:"Yangi TG-admin 1-daraja oladi; Telegramdan olinsa bazadagi daraja ham tozalanadi. «pin rules» qoidalarni doim yuqorida ushlab turadi.",q2_t:"/music va boshqa variant tugmalari qanday ishlaydi?",q2_p:"Haqiqiy ID3 MP3 yuboriladi, 403 bo'lsa avtomatik zaxira/SoundCloud ishlaydi, tugmalar bot qayta ishga tushsa ham ishlaydi.",q3_t:"Sozlamalarni boshqa guruhga qanday ko'chiraman?",q3_p:"LS → Presetlar → JSON eksport, yangi guruhda faylga «import settings» deb javob bering.",footer_sub:"VexelVault · Winter 2027 · RU / UZ / EN",copied:"Nusxalandi: ",cats:{all:"Barchasi",mod:"Moderatsiya",cfg:"Sozlash/Media",prof:"Profil",eco:"Iqtisod",fun:"RP va Fan",win:"Qish/Baza"},rank:t=>t===0?"Barcha":`${t}+ daraja`},en:{nav_cards:"Cards",nav_feat:"Features",nav_uni:"Universe",nav_setup:"Tasks",nav_cmds:"Commands",nav_faq:"FAQ",hero_pill:"❄️ VEXELVAULT · WINTER 2027",hero_h1_a:"Clean, smooth & crisp",hero_h1_b:"Telegram chat manager",hero_sub:"Minimalist profile, stats & leaderboard cards with group photo, fast /music tagged MP3, 11-platform social video downloader with link cleanup & reliable moderation.",cta_add:"Add to Group",cta_cards:"View Cards",cta_tasks:"Launch Tasks",cta_open:"@vexel_cm_bot ↗",kpi_cmds:"plain-text cmds",kpi_mp4:"smooth faststart MP4",kpi_dl:"social platforms",kpi_lang:"full i18n",cards_eye:"VEXELVAULT CARDS",cards_h2:"Profile, stats & top — minimalist edition",cards_desc:"Real renders directly from the bot: dark spruce, warm champagne gold, crisp white, group photo & VexelVault logo. Tap any card to inspect.",shot_me:"WHO AM I · PROFILE",shot_you:"WHO ARE YOU · OWNER",shot_stats:"STATS · 2×4 SHIELD",shot_top:"LEADERBOARD",shot_media:"AUTO-MEDIA · 11 PLATFORMS",shot_music:"/MUSIC · MP3 STUDIO",shot_shield:"SHIELD · PIN GUARD",dlg_copy_btn:"Copy command",feat_eye:"FEATURES",feat_h2:"Everything essential, zero clutter",feat_desc:"Powered by uvloop + orjson + LRU/SQLite cache: 99 of 113 commands respond under 100 ms.",fv1_t:"Link-free video downloads",fv1_p:"TikTok (+photos), Instagram, YouTube Shorts, X, Pinterest, Reddit & 5 more.",fv2_t:"/music — real tagged MP3",fv2_p:"403 bypass, SoundCloud fallback, ID3 tags, cover art & persistent alt buttons.",fv3_t:"Shield & auto-pinned rules",fv3_p:"Exact ranks (TG admin = 1, auto-reset) & rules that stay pinned even if removed.",b4_t:"2027 countdown, advent & PNG quotes",b4_p:"Live New Year countdown, daily gift (75–200 coins), polls, quizzes, SQLite reminders & minimalist quote cards.",cd_short:"Until 2027:",cd_happy:"Happy New Year 2027!",b5_t:"DM settings, slow mode & JSON import",b5_p:"Protection presets, custom currency, live RU/UZ/EN welcome switchers, slow mode & one-reply JSON cloning.",uni_eye:"ECOSYSTEM · BOTS 2027",uni_h2:"VexelVault Universe",uni_desc:"Our unified family of Telegram bots: our flagship chat manager runs 24/7, with new tools coming soon.",u1_t:"VexelVault | Chat Manager",u1_p:"Flagship group manager: 85+ plain-text commands, smooth MP4 profile/stats/top cards, fast /music tagged MP3, 11-platform video downloader & auto-pinned rules (RU / UZ / EN).",u1_open:"Open Bot ↗",u1_add:"Add to Group",uni_soon:"SOON",u2_t:"VexelVault Media",u2_sub:"In development · 2027",u2_p:"Dedicated high-speed bot for batch video, photo album & audio downloads right in your DMs.",u3_t:"VexelVault Hub",u3_sub:"In development · 2027",u3_p:"A single home for upcoming bots, Mini Apps & community utilities inside VexelVault.",setup_eye:"SMOOTH TASKS",setup_h2:"3-step launch checklist",setup_desc:"Check off tasks as you go — progress animates smoothly and saves in your browser.",tasks_idle:"Ready to launch",tasks_prog:t=>`${t} of 3 complete`,tasks_all:"All 3 tasks complete! 🎉",tasks_hint:"Tap a task row to mark it complete",tasks_reset:"Reset",s1_t:"01 · Add bot to group",s1_p:"Grant delete, restrict, pin & invite permissions. Group owners automatically get rank 5.",t1_act:"Add ↗",s2_t:"02 · Pick a protection preset",s2_p:"Open DM settings or tap Standard Shield to enable smart defaults in one tap.",s3_t:"03 · Pin rules & welcome",s3_p:"Set RU/UZ/EN welcome & rules buttons and turn on auto-pin guard with pin rules.",cmd_eye:"CATALOG",cmd_h2:"Searchable command guide",cmd_desc:'Click any command to copy. Works without "/" or with "/", "!", ".".',cmd_search_lbl:"Search commands",cmd_ph:"Search: profile, stats, /music, video, mute...",cmd_empty:"No commands match your search.",faq_h2:"FAQ",q0_t:"Why do cards play smoothly even on slow connections?",q0_p:"Every animated card encodes to H.264 Main@L3.1 with zero B-frames and +faststart (35–65 KB), cached by Telegram file_id.",q1_t:"How do auto-pinned rules & TG admin ranks work?",q1_p:"New TG admins without an explicit DB rank default to Junior Moderator (1) and are immediately reset on demotion. pin rules keeps rules pinned even if removed.",q2_t:"How do /music and alternative track buttons work?",q2_p:"Send /music title, URL, or reply for tagged MP3 with cover art, 403 retry/SoundCloud fallback & SQLite-persisted buttons.",q3_t:"How do I clone settings to another group?",q3_p:'DM → Settings → Presets → Export JSON, then reply "import settings" to that file in any other group.',footer_sub:"VexelVault · Winter 2027 · RU / UZ / EN",copied:"Copied: ",cats:{all:"All",mod:"Moderation",cfg:"Setup & Media",prof:"Profile",eco:"Economy",fun:"RP & Fun",win:"Winter & DB"},rank:t=>t===0?"All":`Rank ${t}+`}},J=[["prof",0,"кто я / кто ты","Минималистичная MP4-карточка с фото группы, логотипом VexelVault и темой ранга","Guruh rasmi va VexelVault logotipi bilan minimalist MP4 profil","Minimalist MP4 profile card with group photo & VexelVault logo","профиль · whoami · kim man · kim san"],["eco",0,"стата / топ","Минималистичные MP4-карточки статистики (защита 2×4) и топов с фото группы","Guruh rasmli minimalist statistika va toplar (MP4)","Minimalist MP4 stats (2×4 shields) & leaderboards","чат инфо · топ дня · топ недели · богачи"],["cfg",0,"/music название","Быстрый поиск (название, ссылка, реплай), настоящий ID3 MP3, обход 403 и вечные кнопки","Tezkor MP3 qidiruv, 403 zaxira va doimiy tugmalar","Fast ID3 MP3 search, 403 fallback & persistent alt buttons","музыка · трек · mp3 · musiqa · song"],["cfg",0,"скачать ссылка","Скачивает видео/фото из TikTok, IG, YT/Shorts, X, Pinterest, Reddit, Threads, VK, FB, Rutube, Twitch","11 ijtimoiy tarmoqdan video/foto yuklaydi","Download video/photos from 11 social platforms","видео · dl · video · yuklash"],["cfg",3,"+автовидео","Автоскачивание ссылок и удаление исходного сообщения (по умолч. ВКЛ)","Havoladan yuklab xom havolani o'chiradi","Auto-download social links & delete raw URL","-автовидео · +autovideo"],["cfg",3,"закрепить правила","Закрепляет правила и держит их в закрепе, даже если снимут или удалят","Qoidalarni qadaydi va doim yuqorida ushlab turadi","Pin rules & auto-repin even if unpinned or deleted","+закреп правил · -закреп правил · pin rules"],["fun",0,"брак / +брак","Свадьба с минималистичной карточкой пары (1 предложение в 15 мин)","Nikoh kartasi bilan (15 daq. da 1 taklif)","Marriage card (1 proposal per 15 min)","развод · браки · marry · nikoh"],["fun",0,"цитата","Реплаем создаёт минималистичную PNG-цитату с фото группы и логотипом","Minimalist PNG iqtibos kartasi","Minimalist PNG quote card with group photo & logo","цитировать · quote · iqtibos"],["mod",1,"мут 30м причина","Запрещает писать на срок (1ч30м, 2д, навсегда)","Vaqtincha jim qiladi","Mute user for duration + reason","mute · jim · размут"],["mod",1,"кик / бан / сбан","Исключение, бан на срок или тихий бан с удалением сообщения","Kik, blok yoki jim ban","Kick, temp/perm ban or silent ban","razban · разбан"],["mod",1,"варн / -варн","Предупреждения, сброс, список и наказание при лимите","Ogohlantirishlar va limit jazosi","Warnings, reset, list & max-warn action","варны · все варны · сброс варнов"],["mod",1,"дел / чистка 20","Удаление по реплаю и массовая очистка 1–100 сообщений","Xabarni yoki 1–100 xabarni o'chiradi","Delete reply or bulk purge 1–100 msgs","purge · clear · tozala"],["mod",2,"-чат / +чат / слоумод","Закрытие чата с сохранением прав и медленный режим Telegram","Chatni yopish va sekin rejim","Lock/unlock chat & slow mode","lock · unlock · slowmode"],["mod",0,"жалоба причина","Репорт админам с кнопками Мут / Варн / Бан","Adminlarga tugmali report","Report with inline moderation buttons","report · репорт"],["mod",3,"антиспам / антиссылки","Фильтры флуда, ссылок, мата, капса, рейда и рекламы","Antispam, havola, mat, reyd filtrlari","Flood, link, profanity, caps, raid & ad shields","+капча · +антимат · +антирейд"],["mod",3,"+стопслово / +триггер","Свой бан-лист слов и автоответы по точному слову","Taqiqlangan so'z va avtojavob","Blocked words & whole-word triggers","стопслова · триггеры · +белый"],["prof",3,"+ранг / +админ","Управление рангами (новые TG-админы по умолч. ранг 1, автоснятие)","Darajalar (yangi TG-admin = 1, avto-tozalash)","Rank management (TG admins default to rank 1, auto-sync)","-ранг · -админ · кто админ"],["prof",0,"+ник / +о себе / пол","Ник в чате, био до 80 символов и пол для РП","Nik, bio va jins","Chat nick, bio & gender","ид · онлайн · +реп · награды"],["cfg",3,"настройки","4-вкладочная панель в ЛС, пресеты и экспорт JSON","LSda sozlama paneli va JSON","4-tab DM panel, presets & JSON export","settings · импорт настроек · язык"],["cfg",3,"+приветствие / +правила","Приветствие и правила на UZ/RU/EN с живыми кнопками","UZ/RU/EN tugmali salom va qoidalar","Multilingual welcome & rules with buttons","тест приветствия · +контакт · +валюта"],["cfg",0,"напомни 15м текст","Напоминание в SQLite (переживает перезапуск)","Bazada saqlanadigan eslatma","Persistent SQLite reminder","напоминания · -напоминание · remind"],["eco",0,"баланс / бонус / работа","Кошелёк, ежедневная награда, подработка и магазин","Balans, bonus, ish va do'kon","Balance, bonus, work & shop","передать · казино · рулетка · дуэль"],["eco",0,"кланы / питомец","Кланы с войнами, питомец, достижения и розыгрыши","Klan, pitomets, yutuq va konkurs","Clans, pets, achievements & giveaways","розыгрыш · достижения · топ реп"],["fun",0,"опрос / викторина","Нативные голосования и квизы Telegram (RU/UZ/EN)","So'rovnoma va viktorina","Native polls & trivia quizzes","poll · quiz · рп · шип · снежок"],["fun",0,"VexelVault, кто ...","Оракул: кто, инфа, выбери, число, шар, монетка, кубик","Savol-javob, tanlash, tanga, zar","Oracle: who, chance, choose, 8ball, coin, dice","инфа · выбери · число · монетка · кубик"],["win",0,"новый год / адвент","Отсчёт до 2027 года (UTC+5), подарок дня, квесты, подарки","2027 sanog'i, sovg'a va kvestlar","2027 countdown, daily gift & winter quests","квесты · подарок · подарки"],["win",3,"база / заметки","Визуальная база участников (+CSV) и медиа-заметки","PNG baza (+CSV) va eslatmalar","Visual DB (+CSV) & media notes","+заметка · неактив 14 · /emoji"]],O=[{src:"card-me.webp?v=vv9",cmd:"кто я",tagKey:"shot_me"},{src:"card-you.webp?v=vv9",cmd:"кто ты",tagKey:"shot_you"},{src:"card-stats.webp?v=vv9",cmd:"стата",tagKey:"shot_stats"},{src:"card-top.webp?v=vv9",cmd:"топ",tagKey:"shot_top"},{src:"feat-media.webp?v=vv3",cmd:"скачать ",tagKey:"shot_media"},{src:"feat-music.webp?v=vv3",cmd:"/music macan",tagKey:"shot_music"},{src:"hero.webp?v=vv8",cmd:"закрепить правила",tagKey:"shot_shield"}],z=window.matchMedia("(prefers-reduced-motion: reduce)").matches,kt=(t,e)=>{try{return JSON.parse(localStorage.getItem(t)||"null")??e}catch{return e}},wt=(t,e)=>{try{localStorage.setItem(t,JSON.stringify(e))}catch{}};let s="ru",q="all",S="";const y=z||f?"quiet":"spring",tt=!f,qt=!f,Et=!(z||f);let x=0;document.documentElement.dataset.motion=y,document.documentElement.dataset.glass=tt?"on":"off";const Tt=document.getElementById("cmd-grid"),Mt=document.getElementById("cmd-empty"),St=document.getElementById("cmd-count"),et=document.getElementById("cat-pills"),U=document.getElementById("cmd-search"),L=document.getElementById("toast"),$=document.getElementById("dynamic-island"),D=document.getElementById("island-text"),j=document.getElementById("cd-val");let at=null,ot=null;function G(t){$&&D&&(D.textContent=t,$.classList.add("island-active"),clearTimeout(ot),ot=setTimeout(()=>{$.classList.remove("island-active"),D.textContent=d[s].hero_pill},1750)),L&&(L.textContent=t,L.classList.add("show"),clearTimeout(at),at=setTimeout(()=>L.classList.remove("show"),1750))}function xt(t,e){if(!qt||y==="quiet")return;const a=document.createElement("span");a.className="tap-ripple",a.style.left=t+"px",a.style.top=e+"px",document.body.appendChild(a),setTimeout(()=>a.remove(),500)}async function H(t,e){const a=t.split(" / ")[0].trim();try{await navigator.clipboard.writeText(a)}catch{const n=document.createElement("textarea");n.value=a,document.body.appendChild(n),n.select(),document.execCommand("copy"),n.remove()}e&&(e.classList.add("is-copied"),setTimeout(()=>e.classList.remove("is-copied"),900)),G(d[s].copied+a)}let u=kt("vv_setup_tasks",[!1,!1,!1]);(!Array.isArray(u)||u.length!==3)&&(u=[!1,!1,!1]);const h=document.getElementById("tasks-ring"),it=document.getElementById("tasks-ring-label"),nt=document.getElementById("tasks-bar"),st=document.getElementById("tasks-status"),Lt=document.getElementById("tasks-reset"),rt=Array.from(document.querySelectorAll(".task-cb")),At=Array.from(document.querySelectorAll("[data-task-row]"));if(h&&!CSS.supports("width: attr(value type(<number>))")){const t=()=>h.style.setProperty("--value",h.getAttribute("value")||"0");t(),new MutationObserver(t).observe(h,{attributes:!0,attributeFilter:["value"]})}function F(t=!1){const e=u.filter(Boolean).length,a=Math.round(e/3*100);if(h&&(h.value=a,h.setAttribute("value",String(a)),h.setAttribute("aria-valuetext",`${e} / 3`)),it&&(it.textContent=`${e}/3`),nt&&(nt.value=e),st){const i=d[s];st.textContent=e===0?i.tasks_idle:e===3?i.tasks_all:i.tasks_prog(e)}rt.forEach((i,n)=>{i.checked=!!u[n]}),At.forEach((i,n)=>i.classList.toggle("done",!!u[n])),wt("vv_setup_tasks",u),t&&e===3&&G(d[s].tasks_all)}if(rt.forEach(t=>{t.addEventListener("change",()=>{const e=Number(t.dataset.taskId);u[e]=t.checked,F(!0)})}),Lt?.addEventListener("click",()=>{u=[!1,!1,!1],F(!1),G(d[s].tasks_idle)}),window.matchMedia("(hover: hover)").matches){let t=0,e=null;document.addEventListener("pointermove",a=>{if(!tt||y==="quiet")return;const i=a.target.closest?.(".lg-specular");i&&(e={card:i,x:a.clientX,y:a.clientY},!t&&(t=requestAnimationFrame(()=>{if(t=0,!e)return;const n=e.card.getBoundingClientRect();e.card.style.setProperty("--mx",`${(e.x-n.left).toFixed(1)}px`),e.card.style.setProperty("--my",`${(e.y-n.top).toFixed(1)}px`)})))},{passive:!0})}document.addEventListener("pointerdown",t=>{t.target.closest?.("button, a, .lg-switch-wrap, .cmd-card, .task-check-wrap")&&xt(t.clientX,t.clientY)},{passive:!0});function W(t){document.startViewTransition&&y!=="quiet"&&!z?document.startViewTransition(t):t()}const It=J.map(t=>(t[2]+" "+t[3]+" "+t[4]+" "+t[5]+" "+t[6]).toLowerCase()),lt=J.map((t,e)=>{const a=document.createElement("button");a.type="button",a.className="cmd-card",a.style.viewTransitionName=`vv-cmd-${e}`;const i=document.createElement("div");i.className="cmd-top";const n=document.createElement("span");n.className="cmd-syntax",n.textContent=t[2];const r=document.createElement("span");r.className="rank-badge",i.append(n,r);const c=document.createElement("div");c.className="cmd-desc";const m=document.createElement("div");return m.className="cmd-aliases",m.textContent=t[6],a.append(i,c,m),a.addEventListener("click",()=>H(t[2],a)),Tt.appendChild(a),{btn:a,badge:r,desc:c,cat:t[0],rank:t[1],row:t,blob:It[e]}});function Vt(){const t=s==="uz"?4:s==="en"?5:3,e=d[s].rank;for(const a of lt)a.badge.textContent=e(a.rank),a.desc.textContent=a.row[t]}function A(){const t=S.trim().toLowerCase();let e=0;for(const a of lt){const i=(q==="all"||a.cat===q)&&(!t||a.blob.includes(t));a.btn.hidden=!i,i&&e++}St.textContent=String(e),Mt.classList.toggle("hidden",e>0)}function K(){et.textContent="",Object.entries(d[s].cats).forEach(([t,e])=>{const a=document.createElement("button");a.type="button",a.className="cat-pill",a.setAttribute("role","tab"),a.setAttribute("aria-selected",String(t===q)),a.textContent=e,a.addEventListener("click",()=>{q=t,K(),W(A)}),et.appendChild(a)})}document.querySelectorAll("[data-qchip]").forEach(t=>{t.addEventListener("click",()=>{q="all",S=t.dataset.qchip,U.value=S,K(),W(A)})});const dt=document.getElementById("scroll-progress");if(dt&&!CSS.supports("animation-timeline","scroll()")){let t=!1;window.addEventListener("scroll",()=>{t||(t=!0,requestAnimationFrame(()=>{t=!1;const e=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);dt.style.transform=`scaleX(${Math.min(1,Math.max(0,window.scrollY/e))})`}))},{passive:!0})}const p=document.getElementById("card-dialog"),Ct=document.getElementById("dlg-tag"),Pt=document.getElementById("dlg-title"),ct=document.getElementById("dlg-img"),I=document.getElementById("dlg-copy");function Q(t){x=(t+O.length)%O.length;const e=O[x];Ct.textContent=d[s][e.tagKey],Pt.textContent=e.cmd.trim(),ct.src=e.src,ct.alt=e.cmd.trim(),I.dataset.copy=e.cmd,p.open||p.showModal()}p&&(document.querySelectorAll("[data-open-media]").forEach(t=>{t.addEventListener("click",()=>Q(Number(t.dataset.openMedia)))}),document.getElementById("dlg-close")?.addEventListener("click",()=>p.close()),document.getElementById("dlg-prev")?.addEventListener("click",()=>Q(x-1)),document.getElementById("dlg-next")?.addEventListener("click",()=>Q(x+1)),I?.addEventListener("click",()=>H(I.dataset.copy,I)),"closedBy"in HTMLDialogElement.prototype||p.addEventListener("click",t=>{if(t.target!==p)return;const e=p.getBoundingClientRect();e.top<=t.clientY&&t.clientY<=e.top+e.height&&e.left<=t.clientX&&t.clientX<=e.left+e.width||p.close()}));const Nt=Date.UTC(2026,11,31,19,0,0);function mt(){if(!j)return;const t=Nt-Date.now();if(t<=0){j.textContent=d[s].cd_happy;return}const e=Math.floor(t/1e3),a=Math.floor(e/86400),i=String(Math.floor(e%86400/3600)).padStart(2,"0"),n=String(Math.floor(e%3600/60)).padStart(2,"0"),r=String(e%60).padStart(2,"0");j.textContent=`${a}d · ${i}:${n}:${r}`}setInterval(mt,1e3);const ut=document.querySelector("#lang-seg .seg-thumb");function ht(t){s=d[t]?t:"ru",document.documentElement.lang=s;const e=d[s];document.querySelectorAll("[data-i18n]").forEach(a=>{e[a.dataset.i18n]&&typeof e[a.dataset.i18n]=="string"&&(a.textContent=e[a.dataset.i18n])}),U.placeholder=e.cmd_ph,document.querySelectorAll(".lang-btn").forEach(a=>a.classList.toggle("active",a.dataset.lang===s)),ut&&(ut.style.transform=`translateX(${(s==="uz"?1:s==="en"?2:0)*100}%)`),F(!1),K(),Vt(),A(),mt()}document.querySelectorAll(".lang-btn").forEach(t=>t.addEventListener("click",()=>W(()=>ht(t.dataset.lang)))),document.querySelectorAll(".copy-inline").forEach(t=>t.addEventListener("click",()=>H(t.dataset.copy,t)));let pt=null;if(U.addEventListener("input",t=>{S=t.target.value,clearTimeout(pt),pt=setTimeout(A,40)},{passive:!0}),CSS.supports("(animation-timeline: view()) and (animation-range: entry)"))document.querySelectorAll(".reveal").forEach(t=>t.classList.add("in"));else{const t=new IntersectionObserver(e=>{e.forEach(a=>{a.isIntersecting&&(a.target.classList.add("in"),t.unobserve(a.target))})},{threshold:.08});document.querySelectorAll(".reveal").forEach(e=>t.observe(e))}let Y=!1,gt=null;const V=document.getElementById("scrub-tabbar"),E=V?Array.from(V.querySelectorAll("[data-tab-link]")):[],C=document.getElementById("tab-lens"),Bt=document.getElementById("tb-top");if(V&&E.length){const t=E.map(r=>document.getElementById(r.dataset.tabLink)).filter(Boolean);let e=-1;const a=r=>{if(!C||!E[r])return;const c=E[r];C.style.inlineSize=`${c.offsetWidth}px`,C.style.transform=`translateX(${c.offsetLeft}px)`,C.style.opacity="1"};let i=!1;const n=()=>{Y=!0,clearTimeout(gt),gt=setTimeout(()=>{Y=!1},140),!i&&(i=!0,requestAnimationFrame(()=>{i=!1;const r=window.scrollY;V.classList.toggle("show-bar",r>220);const c=r+window.innerHeight*.42;let m=0;t.forEach((T,v)=>{T.offsetTop<=c&&(m=v)}),E.forEach((T,v)=>T.classList.toggle("active",v===m)),m!==e&&(e=m,a(m))}))};window.addEventListener("scroll",n,{passive:!0}),window.addEventListener("resize",()=>a(Math.max(0,e)),{passive:!0}),Bt?.addEventListener("click",()=>window.scrollTo({top:0,behavior:y==="quiet"?"auto":"smooth"})),setTimeout(()=>{n(),a(0)},80)}const _t=document.querySelector('meta[name="color-scheme"]'),ft=document.getElementById("meta-theme-color"),Rt=document.getElementById("theme-toggle"),X=t=>{const e=t==="light"?"light":"dark";document.documentElement.dataset.theme=e,_t&&(_t.content=e),ft&&(ft.content=e==="light"?"#f3f6fc":"#060d1f");try{localStorage.setItem("color-scheme",e)}catch{}};X(document.documentElement.dataset.theme||"dark"),Rt?.addEventListener("click",()=>{X(document.documentElement.dataset.theme==="light"?"dark":"light")}),window.addEventListener("storage",t=>{t.key==="color-scheme"&&t.newValue&&X(t.newValue)});const P=document.getElementById("snow-canvas");if(P&&!f){const t=P.getContext("2d",{alpha:!0}),e=window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;let a=0,i=0,n=0;const r=[],c=()=>{const l=e?1:Math.min(1.5,window.devicePixelRatio||1);a=window.innerWidth,i=window.innerHeight,P.width=Math.floor(a*l),P.height=Math.floor(i*l),t.setTransform(l,0,0,l,0,0)};c(),window.addEventListener("resize",c,{passive:!0});const m=e?20:36;for(let l=0;l<m;l++)r.push({x:Math.random()*a,y:Math.random()*i,r:l%4===0?5+Math.random()*2.6:1.5+Math.random()*2.4,vy:.34+Math.random()*.62,phase:Math.random()*Math.PI*2,sway:.28+Math.random()*.5,rot:Math.random()*Math.PI,vrot:(Math.random()-.5)*.016,kind:l%4===0?"crystal":l%5===1?"gold":"flake",alpha:.45+Math.random()*.42});const T=(l,M,o,Ot,zt)=>{t.save(),t.translate(l,M),t.rotate(Ot),t.strokeStyle=zt,t.lineWidth=1.25,t.lineCap="round",t.beginPath();for(let Z=0;Z<3;Z++){const b=Z*Math.PI/3,k=Math.cos(b)*o,w=Math.sin(b)*o;if(t.moveTo(-k,-w),t.lineTo(k,w),o>=5.8){const g=Math.cos(b)*o*.6,_=Math.sin(b)*o*.6,N=-Math.sin(b)*o*.24,B=Math.cos(b)*o*.24;t.moveTo(g,_),t.lineTo(g+N+k*.22,_+B+w*.22),t.moveTo(g,_),t.lineTo(g-N+k*.22,_-B+w*.22),t.moveTo(-g,-_),t.lineTo(-g+N-k*.22,-_+B-w*.22),t.moveTo(-g,-_),t.lineTo(-g-N-k*.22,-_-B-w*.22)}}t.stroke(),t.restore()},v=l=>{if(!Et||y==="quiet")t.clearRect(0,0,a,i);else if(!document.hidden&&!Y&&l-n>=33){n=l;const M=document.documentElement.dataset.theme==="light";t.clearRect(0,0,a,i);for(const o of r)o.phase+=.017,o.y+=o.vy,o.x+=Math.sin(o.phase)*o.sway,o.rot+=o.vrot,o.y>i+12&&(o.y=-12,o.x=Math.random()*a),o.x>a+12&&(o.x=-12),o.x<-12&&(o.x=a+12),o.kind==="crystal"?T(o.x,o.y,o.r,o.rot,M?`rgba(52,112,188,${(o.alpha*.72).toFixed(2)})`:`rgba(216,242,255,${(o.alpha*.9).toFixed(2)})`):(t.fillStyle=o.kind==="gold"?M?`rgba(184,132,30,${(o.alpha*.45).toFixed(2)})`:`rgba(243,207,136,${(o.alpha*.72).toFixed(2)})`:M?`rgba(74,132,208,${(o.alpha*.48).toFixed(2)})`:`rgba(235,248,255,${(o.alpha*.85).toFixed(2)})`,t.beginPath(),t.arc(o.x,o.y,o.r,0,Math.PI*2),t.fill())}requestAnimationFrame(v)};requestAnimationFrame(v)}const yt=window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code||navigator.language||"ru";ht(yt.startsWith("uz")?"uz":yt.startsWith("en")?"en":"ru")})();
+(() => {
+  "use strict";
+
+  if ("TelegramWebviewProxy" in window || /(?:tgWebAppData|tgWebAppPlatform|tgWebAppVersion)=/.test(location.search + location.hash)) {
+    const s = document.createElement("script");
+    s.src = "https://telegram.org/js/telegram-web-app.js";
+    s.async = true;
+    s.onload = () => { try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch {} };
+    document.head.appendChild(s);
+  }
+
+  const I18N = {
+    ru: {
+      nav_bot: "Бот", nav_cmds: "Команды", nav_faq: "FAQ",
+      hero_pill: "✦ VEXELVAULT · NEW YEAR 2027",
+      hero_h1_a: "Чистый и быстрый", hero_h1_b: "чат-менеджер и VPN",
+      hero_sub: "Telegram-бот @vexel_cm_bot с MP4-карточками, /music MP3 и автовидео из 11 соцсетей — и единый VexelVault VPN для Android, Windows и iPhone.",
+      cta_add: "Добавить бота", cta_vpn: "VexelVault VPN →",
+      kpi_cmds: "команд", kpi_dl: "соцсетей", kpi_mp4: "MP4-карточки",
+      vpn_h2: "Быстрый VPN", vpn_h2_b: "без лишнего",
+      vpn_sub: "Выборочный трафик (только нужные приложения), обход .uz и тема День/Ночь. 3 дня бесплатно через Telegram.",
+      vpn_cta: "Открыть портал VPN →",
+      vpn_and_d: "Android 10+ · выбор приложений", vpn_and_b: "Скачать APK",
+      vpn_win_d: "Windows 10/11 · правила по доменам", vpn_win_b: "Скачать EXE",
+      vpn_ios_d: "Safari PWA + профиль в 1 клик", vpn_ios_b: "Установить →",
+      cards_eye: "TELEGRAM-БОТ", cards_h2: "Карточки «кто я», «стата» и «топ»",
+      cards_desc: "Реальные рендеры из @vexel_cm_bot. Нажмите на карточку для увеличения.",
+      shot_me: "КТО Я · ПРОФИЛЬ", shot_you: "КТО ТЫ · OWNER", shot_stats: "СТАТА · ЗАЩИТА 2×4",
+      shot_top: "ТОП АКТИВНОСТИ", shot_media: "AUTO-MEDIA · 11", shot_music: "/MUSIC · MP3", shot_shield: "SHIELD · PIN GUARD",
+      dlg_copy_btn: "Скопировать команду",
+      feat_eye: "ВОЗМОЖНОСТИ", feat_h2: "Всё нужное — быстро и тихо",
+      feat_desc: "Движок uvloop + orjson + SQLite: 99 из 113 команд отвечают быстрее 100 мс.",
+      fv1_t: "Видео без ссылок", fv1_p: "TikTok, Instagram, YouTube Shorts, X, Pinterest, Reddit и ещё 5 площадок с удалением исходной ссылки.",
+      fv2_t: "/music — настоящий MP3", fv2_p: "Обход 403, резерв SoundCloud, теги ID3, обложка и вечные кнопки выбора вариантов.",
+      fv3_t: "Защита и автозакреп", fv3_p: "Автосинхронизация рангов TG-админов и правила, которые держатся в закрепе 24/7.",
+      b4_t: "Отсчёт 2027, адвент и цитаты", b4_p: "Живой таймер, ежедневный подарок, опросы, викторины, напоминания и PNG-цитаты.",
+      cd_short: "До 2027:", cd_happy: "С Новым 2027 годом!",
+      b5_t: "Панель в ЛС и перенос настроек", b5_p: "Пресеты защиты, своя валюта, приветствие RU/UZ/EN с живыми кнопками, слоумод и экспорт/импорт JSON.",
+      setup_eye: "СТАРТ", setup_h2: "Запуск за 3 шага",
+      tasks_idle: "Готово к запуску", tasks_prog: (n) => `Выполнено ${n} из 3`, tasks_all: "Все 3 шага готовы!",
+      tasks_hint: "Нажмите на шаг, чтобы отметить выполненным", tasks_reset: "Сбросить",
+      s1_t: "01 · Добавьте @vexel_cm_bot в группу", s1_p: "Выдайте права удаления, блокировки и закрепления. Владелец получает ранг 5.",
+      s2_t: "02 · Включите защиту в ЛС", s2_p: "Отправьте «настройки» — автовидео и антиспам включаются одним нажатием.",
+      s3_t: "03 · Закрепите правила", s3_p: "Напишите «закрепить правила» для автоматического удержания закрепа.",
+      cmd_eye: "СПРАВОЧНИК", cmd_h2: "Команды с поиском", cmd_desc: "Нажмите на любую команду, чтобы скопировать.",
+      cmd_search_lbl: "Поиск команд", cmd_ph: "Поиск: кто я, стата, /music, скачать, мут...", cmd_empty: "Ничего не найдено.",
+      faq_h2: "Частые вопросы",
+      q0_t: "Почему карточки работают плавно даже на слабом интернете?",
+      q0_p: "Каждая карточка кодируется в H.264 Main@L3.1 без B-кадров с movflags +faststart (35–65 КБ) и кэшируется по Telegram file_id.",
+      q1_t: "Как работают автозакреп правил и ранги TG-админов?",
+      q1_p: "Новый TG-админ автоматически получает ранг 1, а при снятии прав ранг обнуляется. «Закрепить правила» держит их наверху 24/7.",
+      q2_t: "Как работает /music и выборочный трафик в VexelVault VPN?",
+      q2_p: "/music возвращает настоящий ID3 MP3 с обложкой и резервом SoundCloud. В VexelVault VPN есть 2 режима — «Весь трафик» и «Выборочно» (приложения на Android / домены на Windows и iPhone) + обход .uz.",
+      q3_t: "Как перенести настройки бота в другую группу?",
+      q3_p: "В ЛС → Настройки → Пресеты нажмите «Экспорт JSON», затем в новой группе ответьте «импорт настроек» на этот файл.",
+      footer_sub: "Winter 2027 · RU / UZ / EN",
+      priv_line: "🔒 Все данные защищены и конфиденциальны",
+      copied: "Скопировано: ",
+      cats: { all: "Все", mod: "Модерация", cfg: "Медиа", prof: "Профиль", eco: "Экономика", fun: "РП и Фан", win: "Зима" },
+      rank: (r) => (r === 0 ? "Все" : `Ранг ${r}+`),
+    },
+    uz: {
+      nav_bot: "Bot", nav_cmds: "Buyruqlar", nav_faq: "FAQ",
+      hero_pill: "✦ VEXELVAULT · NEW YEAR 2027",
+      hero_h1_a: "Toza va tezkor", hero_h1_b: "chat-menejer va VPN",
+      hero_sub: "MP4 kartalar, /music MP3 va 11 tarmoqdan avtovideo bilan @vexel_cm_bot — hamda Android, Windows va iPhone uchun VexelVault VPN.",
+      cta_add: "Botni qo'shish", cta_vpn: "VexelVault VPN →",
+      kpi_cmds: "buyruq", kpi_dl: "tarmoq", kpi_mp4: "MP4 kartalar",
+      vpn_h2: "Tezkor VPN", vpn_h2_b: "ortiqchasiz",
+      vpn_sub: "Tanlangan trafik (faqat kerakli ilovalar), .uz saytlarni chetlab o'tish va Kunduz/Tun mavzusi. Telegram orqali 3 kun bepul.",
+      vpn_cta: "VPN portalini ochish →",
+      vpn_and_d: "Android 10+ · ilova tanlash", vpn_and_b: "APK yuklash",
+      vpn_win_d: "Windows 10/11 · domen qoidalari", vpn_win_b: "EXE yuklash",
+      vpn_ios_d: "Safari PWA + 1 bosishda profil", vpn_ios_b: "O'rnatish →",
+      cards_eye: "TELEGRAM BOT", cards_h2: "«Kim man», «statistika» va «top» kartalari",
+      cards_desc: "@vexel_cm_bot dan haqiqiy namunalar. Kattalashtirish uchun bosing.",
+      shot_me: "KIM MAN · PROFIL", shot_you: "KIM SAN · OWNER", shot_stats: "STATISTIKA · HIMOYA 2×4",
+      shot_top: "FAOLLAR TOPI", shot_media: "AUTO-MEDIA · 11", shot_music: "/MUSIC · MP3", shot_shield: "SHIELD · PIN GUARD",
+      dlg_copy_btn: "Buyruqdan nusxa olish",
+      feat_eye: "IMKONIYATLAR", feat_h2: "Hammasi tez va shovqinsiz",
+      feat_desc: "uvloop + orjson + SQLite: 113 buyruqdan 99 tasi 100 ms dan tez ishlaydi.",
+      fv1_t: "Havolasiz videolar", fv1_p: "TikTok, Instagram, YouTube Shorts, X, Pinterest, Reddit va yana 5 tarmoqdan xom havolani o'chirib yuklaydi.",
+      fv2_t: "/music — haqiqiy MP3", fv2_p: "403 cheklovini aylanish, SoundCloud zaxirasi, ID3 teglar, muqova va doimiy tugmalar.",
+      fv3_t: "Himoya va avto-qadash", fv3_p: "TG-admin darajalari avtomatik yangilanadi, qoidalar 24/7 qadalib turadi.",
+      b4_t: "2027 sanog'i, advent va iqtiboslar", b4_p: "Jonli taymer, kunlik sovg'a, so'rovnoma, viktorina, eslatmalar va PNG iqtiboslar.",
+      cd_short: "2027 gacha:", cd_happy: "Yangi 2027-yil muborak!",
+      b5_t: "LS panel va JSON ko'chirish", b5_p: "Himoya presetlari, shaxsiy valyuta, RU/UZ/EN salomlashish, sekin rejim va JSON eksport/import.",
+      setup_eye: "BOSHLASH", setup_h2: "3 qadamda ishga tushirish",
+      tasks_idle: "Boshlashga tayyor", tasks_prog: (n) => `${n} / 3 bajarildi`, tasks_all: "Barcha 3 qadam tayyor!",
+      tasks_hint: "Belgilash uchun qadamni bosing", tasks_reset: "Tozalash",
+      s1_t: "01 · @vexel_cm_bot ni guruhga qo'shing", s1_p: "O'chirish, bloklash va qadash huquqlarini bering. Ega 5-daraja oladi.",
+      s2_t: "02 · LSda himoyani yoqing", s2_p: "«настройки» yuboring — avtovideo va antispam 1 bosishda yoqiladi.",
+      s3_t: "03 · Qoidalarni qadang", s3_p: "«закрепить правила» yozing — qoidalar doim yuqorida turadi.",
+      cmd_eye: "MA'LUMOTNOMA", cmd_h2: "Qidiruvli buyruqlar", cmd_desc: "Nusxalash uchun istalgan buyruqni bosing.",
+      cmd_search_lbl: "Buyruqlarni qidirish", cmd_ph: "Qidiruv: kim man, /music, yuklash, mut...", cmd_empty: "Hech narsa topilmadi.",
+      faq_h2: "Ko'p beriladigan savollar",
+      q0_t: "Nega kartalar sekin internetda ham silliq ishlaydi?",
+      q0_p: "H.264 Main@L3.1 +faststart (35–65 KB) va Telegram file_id kesh tufayli bir zumda yuboriladi.",
+      q1_t: "Avto-qadash va TG-admin darajalari qanday ishlaydi?",
+      q1_p: "Yangi TG-admin 1-daraja oladi; huquq olinsa daraja tozalanadi. Qoidalar 24/7 qadalib turadi.",
+      q2_t: "/music va VexelVault VPN tanlangan trafik qanday ishlaydi?",
+      q2_p: "/music haqiqiy ID3 MP3 yuboradi. VexelVault VPN da 2 rejim bor — «Barcha trafik» va «Tanlangan» (Androidda ilova, Windows/iPhone da domen bo'yicha) + .uz chetlab o'tish.",
+      q3_t: "Sozlamalarni boshqa guruhga qanday ko'chiraman?",
+      q3_p: "LS → Presetlar → JSON eksport, yangi guruhda faylga «импорт настроек» deb javob bering.",
+      footer_sub: "Winter 2027 · RU / UZ / EN",
+      priv_line: "🔒 Barcha ma'lumotlar himoyalangan va maxfiy",
+      copied: "Nusxalandi: ",
+      cats: { all: "Barchasi", mod: "Moderatsiya", cfg: "Media", prof: "Profil", eco: "Iqtisod", fun: "RP/Fan", win: "Qish" },
+      rank: (r) => (r === 0 ? "Barcha" : `${r}+ daraja`),
+    },
+    en: {
+      nav_bot: "Bot", nav_cmds: "Commands", nav_faq: "FAQ",
+      hero_pill: "✦ VEXELVAULT · NEW YEAR 2027",
+      hero_h1_a: "Clean & fast", hero_h1_b: "chat manager & VPN",
+      hero_sub: "Telegram bot @vexel_cm_bot with smooth MP4 cards, /music MP3 & 11-platform auto-video — plus VexelVault VPN for Android, Windows & iPhone.",
+      cta_add: "Add Bot", cta_vpn: "VexelVault VPN →",
+      kpi_cmds: "commands", kpi_dl: "platforms", kpi_mp4: "MP4 cards",
+      vpn_h2: "Fast VPN", vpn_h2_b: "zero clutter",
+      vpn_sub: "Selective traffic (only chosen apps), .uz local bypass & Day/Night theme. 3 days free via Telegram.",
+      vpn_cta: "Open VPN Portal →",
+      vpn_and_d: "Android 10+ · per-app selection", vpn_and_b: "Download APK",
+      vpn_win_d: "Windows 10/11 · domain rules", vpn_win_b: "Download EXE",
+      vpn_ios_d: "Safari PWA + 1-tap profile", vpn_ios_b: "Install →",
+      cards_eye: "TELEGRAM BOT", cards_h2: "Profile, stats & leaderboard cards",
+      cards_desc: "Real renders from @vexel_cm_bot. Tap any card to preview.",
+      shot_me: "WHO AM I · PROFILE", shot_you: "WHO ARE YOU · OWNER", shot_stats: "STATS · 2×4 SHIELD",
+      shot_top: "LEADERBOARD", shot_media: "AUTO-MEDIA · 11", shot_music: "/MUSIC · MP3", shot_shield: "SHIELD · PIN GUARD",
+      dlg_copy_btn: "Copy command",
+      feat_eye: "FEATURES", feat_h2: "Everything essential, zero noise",
+      feat_desc: "uvloop + orjson + SQLite: 99 of 113 commands respond under 100 ms.",
+      fv1_t: "Link-free video downloads", fv1_p: "TikTok, Instagram, YouTube Shorts, X, Pinterest, Reddit & 5 more with automatic link cleanup.",
+      fv2_t: "/music — real tagged MP3", fv2_p: "403 bypass, SoundCloud fallback, ID3 tags, cover art & persistent variant buttons.",
+      fv3_t: "Shield & auto-pinned rules", fv3_p: "Automatic Telegram admin rank sync & pinned rules protection 24/7.",
+      b4_t: "2027 countdown, advent & quotes", b4_p: "Live New Year timer, daily gift, polls, quizzes, SQLite reminders & PNG quote cards.",
+      cd_short: "Until 2027:", cd_happy: "Happy New Year 2027!",
+      b5_t: "DM settings & JSON transfer", b5_p: "Protection presets, custom currency, live RU/UZ/EN welcome switchers, slow mode & JSON cloning.",
+      setup_eye: "GET STARTED", setup_h2: "Launch in 3 steps",
+      tasks_idle: "Ready to launch", tasks_prog: (n) => `${n} of 3 complete`, tasks_all: "All 3 steps complete!",
+      tasks_hint: "Tap a step to mark it complete", tasks_reset: "Reset",
+      s1_t: "01 · Add @vexel_cm_bot to group", s1_p: "Grant delete, restrict & pin permissions. Owners get rank 5 automatically.",
+      s2_t: "02 · Enable protection in DM", s2_p: "Send «настройки» to turn on auto-video and anti-spam in one tap.",
+      s3_t: "03 · Pin your rules", s3_p: "Run «закрепить правила» to keep rules pinned 24/7.",
+      cmd_eye: "CATALOG", cmd_h2: "Searchable commands", cmd_desc: "Click any command to copy.",
+      cmd_search_lbl: "Search commands", cmd_ph: "Search: profile, stats, /music, video, mute...", cmd_empty: "No commands found.",
+      faq_h2: "FAQ",
+      q0_t: "Why do cards play smoothly on slow networks?",
+      q0_p: "Every card encodes to H.264 Main@L3.1 with +faststart (35–65 KB) and caches via Telegram file_id.",
+      q1_t: "How do auto-pinned rules & TG admin ranks work?",
+      q1_p: "New TG admins get rank 1 automatically and reset on demotion. Pin guard keeps rules pinned 24/7.",
+      q2_t: "How do /music and VexelVault VPN selective traffic work?",
+      q2_p: "/music delivers real ID3 MP3 with SoundCloud fallback. VexelVault VPN offers 2 modes — All Traffic and Selective (per-app on Android, per-domain on Windows/iPhone) + .uz bypass.",
+      q3_t: "How do I move settings to another group?",
+      q3_p: "DM → Settings → Presets → Export JSON, then reply «импорт настроек» to that file in your new group.",
+      footer_sub: "Winter 2027 · RU / UZ / EN",
+      priv_line: "🔒 All data is protected and private",
+      copied: "Copied: ",
+      cats: { all: "All", mod: "Moderation", cfg: "Media", prof: "Profile", eco: "Economy", fun: "RP & Fun", win: "Winter" },
+      rank: (r) => (r === 0 ? "All" : `Rank ${r}+`),
+    },
+  };
+
+  const CMDS = [
+    ["prof", 0, "кто я / кто ты", "Минималистичная MP4-карточка с фото группы и рангом", "Guruh rasmli minimalist MP4 profil", "Minimalist MP4 profile card with group photo", "профиль · whoami · kim man · kim san"],
+    ["eco", 0, "стата / топ", "MP4-карточки статистики (защита 2×4) и топов", "Minimalist statistika va toplar (MP4)", "Minimalist MP4 stats & leaderboards", "чат инфо · топ дня · топ недели"],
+    ["cfg", 0, "/music название", "Настоящий ID3 MP3, обход 403, SoundCloud и вечные кнопки", "Tezkor MP3 qidiruv, 403 zaxira va tugmalar", "Fast ID3 MP3 search, 403 fallback & buttons", "музыка · трек · mp3 · musiqa"],
+    ["cfg", 0, "скачать ссылка", "Видео/фото из TikTok, IG, YT/Shorts, X, Pinterest, Reddit и ещё 5 площадок", "11 ijtimoiy tarmoqdan video/foto yuklaydi", "Download video/photos from 11 social platforms", "видео · dl · video · yuklash"],
+    ["cfg", 3, "+автовидео", "Автоскачивание ссылок с удалением исходного URL", "Havoladan yuklab xom havolani o'chiradi", "Auto-download social links & clean URL", "-автовидео · +autovideo"],
+    ["cfg", 3, "закрепить правила", "Автозакреп правил — держит в закрепе 24/7", "Qoidalarni 24/7 qadalib ushlab turadi", "Pin rules & auto-repin 24/7", "+закреп правил · pin rules"],
+    ["fun", 0, "брак / +брак", "Свадьба с минималистичной карточкой пары", "Nikoh kartasi bilan (15 daq. da 1 taklif)", "Marriage card (1 proposal per 15 min)", "развод · браки · marry · nikoh"],
+    ["fun", 0, "цитата", "Реплаем создаёт минималистичную PNG-цитату", "Minimalist PNG iqtibos kartasi", "Minimalist PNG quote card", "цитировать · quote · iqtibos"],
+    ["mod", 1, "мут 30м причина", "Ограничение на срок (1ч30м, 2д, навсегда)", "Vaqtincha jim qiladi", "Mute user for duration + reason", "mute · jim · размут"],
+    ["mod", 1, "кик / бан / сбан", "Исключение, бан на срок или тихий бан", "Kik, blok yoki jim ban", "Kick, temp/perm or silent ban", "razban · разбан"],
+    ["mod", 1, "варн / -варн", "Предупреждения, список и автонаказание", "Ogohlantirishlar va limit jazosi", "Warnings, list & max-warn action", "варны · сброс варнов"],
+    ["mod", 1, "дел / чистка 20", "Удаление по реплаю или 1–100 сообщений", "Xabarni yoki 1–100 xabarni o'chiradi", "Delete reply or bulk purge 1–100 msgs", "purge · clear · tozala"],
+    ["mod", 2, "-чат / +чат / слоумод", "Закрытие чата и медленный режим", "Chatni yopish va sekin rejim", "Lock/unlock chat & slow mode", "lock · unlock · slowmode"],
+    ["mod", 0, "жалоба причина", "Репорт админам с кнопками Мут / Варн / Бан", "Adminlarga tugmali report", "Report with moderation buttons", "report · репорт"],
+    ["mod", 3, "антиспам / антиссылки", "Фильтры флуда, ссылок, мата, рейда и рекламы", "Antispam, havola, mat va reyd filtrlari", "Flood, link, profanity, raid & ad shields", "+капча · +антимат · +антирейд"],
+    ["prof", 3, "+ранг / +админ", "Управление рангами с автосинхронизацией TG-админов", "Darajalar (yangi TG-admin = 1)", "Rank management with TG admin sync", "-ранг · кто админ"],
+    ["cfg", 3, "настройки", "Панель в ЛС, пресеты защиты и экспорт JSON", "LSda sozlama paneli va JSON", "DM settings panel, presets & JSON", "settings · импорт настроек"],
+    ["cfg", 0, "напомни 15м текст", "Напоминание в SQLite (переживает перезапуск)", "Bazada saqlanadigan eslatma", "Persistent SQLite reminder", "напоминания · remind"],
+    ["eco", 0, "баланс / бонус / работа", "Кошелёк, ежедневная награда, кланы и магазин", "Balans, bonus, klanlar va do'kon", "Balance, daily bonus, clans & shop", "передать · кланы · питомец"],
+    ["fun", 0, "опрос / викторина", "Нативные голосования и квизы Telegram", "So'rovnoma va viktorina", "Native Telegram polls & quizzes", "poll · quiz · рп · снежок"],
+    ["win", 0, "новый год / адвент", "Отсчёт до 2027, подарок дня и зимние квесты", "2027 sanog'i, sovg'a va qishki kvestlar", "2027 countdown, daily gift & quests", "квесты · подарок · подарки"],
+    ["win", 3, "база / заметки", "Визуальная база участников (+CSV) и заметки", "PNG baza (+CSV) va eslatmalar", "Visual member DB (+CSV) & notes", "+заметка · неактив 14"],
+  ];
+
+  const MEDIA = [
+    { src: "card-me.webp?v=vv9", cmd: "кто я", tagKey: "shot_me" },
+    { src: "card-you.webp?v=vv9", cmd: "кто ты", tagKey: "shot_you" },
+    { src: "card-stats.webp?v=vv9", cmd: "стата", tagKey: "shot_stats" },
+    { src: "card-top.webp?v=vv9", cmd: "топ", tagKey: "shot_top" },
+    { src: "feat-media.webp?v=vv3", cmd: "скачать ", tagKey: "shot_media" },
+    { src: "feat-music.webp?v=vv3", cmd: "/music macan", tagKey: "shot_music" },
+    { src: "hero.webp?v=vv8", cmd: "закрепить правила", tagKey: "shot_shield" },
+  ];
+
+  const $ = (sel, r = document) => r.querySelector(sel);
+  const $$ = (sel, r = document) => Array.from(r.querySelectorAll(sel));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const lowEnd = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 4;
+
+  let lang = (() => {
+    try {
+      const saved = localStorage.getItem("vv_lang") || localStorage.getItem("lang");
+      if (saved && I18N[saved]) return saved;
+    } catch {}
+    const n = (window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code || navigator.language || "ru").toLowerCase();
+    return n.startsWith("uz") ? "uz" : n.startsWith("en") ? "en" : "ru";
+  })();
+  let cat = "all", query = "", mediaIdx = 0;
+
+  let toastTimer = null, islandTimer = null;
+  function notify(msg) {
+    const t = $("#toast"), isl = $("#dynamic-island"), txt = $("#island-text");
+    if (isl && txt) {
+      txt.textContent = msg;
+      isl.classList.add("island-active");
+      clearTimeout(islandTimer);
+      islandTimer = setTimeout(() => { isl.classList.remove("island-active"); txt.textContent = I18N[lang].hero_pill; }, 1800);
+    }
+    if (t) {
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+  }
+
+  async function copyCmd(raw, el) {
+    const clean = String(raw || "").split(" / ")[0].trim();
+    try { await navigator.clipboard.writeText(clean); } catch {
+      const ta = document.createElement("textarea"); ta.value = clean; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch {} ta.remove();
+    }
+    if (el) { el.classList.add("is-copied"); setTimeout(() => el.classList.remove("is-copied"), 900); }
+    notify(I18N[lang].copied + clean);
+  }
+
+  // Theme
+  const applyTheme = (th) => {
+    const t = th === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    const mc = $("#meta-theme-color");
+    if (mc) mc.content = t === "light" ? "#f5f7fb" : "#060a12";
+    try { localStorage.setItem("color-scheme", t); } catch {}
+  };
+  applyTheme(document.documentElement.dataset.theme || "dark");
+  $("#theme-toggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+  addEventListener("storage", (e) => { if (e.key === "color-scheme" && e.newValue) applyTheme(e.newValue); });
+
+  // Smooth #top scroll
+  $$('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }));
+  $("#tb-top")?.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+
+  // Tasks checklist
+  let tasks = [false, false, false];
+  try {
+    const saved = JSON.parse(localStorage.getItem("vv_setup_tasks") || "null");
+    if (Array.isArray(saved) && saved.length === 3) tasks = saved.map(Boolean);
+  } catch {}
+  const ring = $("#tasks-ring"), ringLbl = $("#tasks-ring-label"), bar = $("#tasks-bar"), stEl = $("#tasks-status");
+  const cbs = $$(".task-cb"), rows = $$("[data-task-row]");
+  function renderTasks(announce = false) {
+    const done = tasks.filter(Boolean).length;
+    const pct = Math.round((done / 3) * 100);
+    if (ring) { ring.value = pct; ring.style.setProperty("--value", String(pct)); ring.setAttribute("aria-valuetext", `${done} / 3`); }
+    if (ringLbl) ringLbl.textContent = `${done}/3`;
+    if (bar) bar.value = done;
+    if (stEl) {
+      const m = I18N[lang];
+      stEl.textContent = done === 0 ? m.tasks_idle : (done === 3 ? m.tasks_all : m.tasks_prog(done));
+    }
+    cbs.forEach((cb, i) => { cb.checked = !!tasks[i]; });
+    rows.forEach((r, i) => r.classList.toggle("done", !!tasks[i]));
+    try { localStorage.setItem("vv_setup_tasks", JSON.stringify(tasks)); } catch {}
+    if (announce && done === 3) notify(I18N[lang].tasks_all);
+  }
+  cbs.forEach((cb) => cb.addEventListener("change", () => { tasks[Number(cb.dataset.taskId)] = cb.checked; renderTasks(true); }));
+  $("#tasks-reset")?.addEventListener("click", () => { tasks = [false, false, false]; renderTasks(false); notify(I18N[lang].tasks_idle); });
+
+  // Commands catalog
+  const grid = $("#cmd-grid"), emptyEl = $("#cmd-empty"), countEl = $("#cmd-count"), catBox = $("#cat-pills"), searchEl = $("#cmd-search");
+  const cards = CMDS.map((c) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "cmd-card";
+    const top = document.createElement("div"); top.className = "cmd-top";
+    const syn = document.createElement("span"); syn.className = "cmd-syntax"; syn.textContent = c[2];
+    const rnk = document.createElement("span"); rnk.className = "rank-badge";
+    top.append(syn, rnk);
+    const desc = document.createElement("div"); desc.className = "cmd-desc";
+    const ali = document.createElement("div"); ali.className = "cmd-aliases"; ali.textContent = c[6];
+    btn.append(top, desc, ali);
+    btn.addEventListener("click", () => copyCmd(c[2], btn));
+    grid?.appendChild(btn);
+    return { btn, rnk, desc, cat: c[0], rank: c[1], row: c, blob: (c[2] + " " + c[3] + " " + c[4] + " " + c[5] + " " + c[6]).toLowerCase() };
+  });
+
+  function renderCmdText() {
+    const col = lang === "uz" ? 4 : (lang === "en" ? 5 : 3);
+    for (const c of cards) { c.rnk.textContent = I18N[lang].rank(c.rank); c.desc.textContent = c.row[col]; }
+  }
+  function filterCmds() {
+    const q = query.trim().toLowerCase();
+    let vis = 0;
+    for (const c of cards) {
+      const ok = (cat === "all" || c.cat === cat) && (!q || c.blob.includes(q));
+      c.btn.hidden = !ok;
+      if (ok) vis++;
+    }
+    if (countEl) countEl.textContent = String(vis);
+    emptyEl?.classList.toggle("hidden", vis > 0);
+  }
+  function renderCats() {
+    if (!catBox) return;
+    catBox.textContent = "";
+    Object.entries(I18N[lang].cats).forEach(([k, label]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cat-pill"; b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(k === cat));
+      b.textContent = label;
+      b.addEventListener("click", () => { cat = k; renderCats(); filterCmds(); });
+      catBox.appendChild(b);
+    });
+  }
+  let sTimer = null;
+  searchEl?.addEventListener("input", (e) => { query = e.target.value; clearTimeout(sTimer); sTimer = setTimeout(filterCmds, 40); }, { passive: true });
+  $$(".copy-inline").forEach((b) => b.addEventListener("click", () => copyCmd(b.dataset.copy, b)));
+
+  // Lightbox
+  const dlg = $("#card-dialog"), dTag = $("#dlg-tag"), dTit = $("#dlg-title"), dImg = $("#dlg-img"), dCopy = $("#dlg-copy");
+  function openMedia(idx) {
+    mediaIdx = (idx + MEDIA.length) % MEDIA.length;
+    const item = MEDIA[mediaIdx];
+    dTag.textContent = I18N[lang][item.tagKey];
+    dTit.textContent = item.cmd.trim();
+    dImg.src = item.src; dImg.alt = item.cmd.trim();
+    dCopy.dataset.copy = item.cmd;
+    if (!dlg.open) dlg.showModal();
+  }
+  if (dlg) {
+    $$("[data-open-media]").forEach((b) => b.addEventListener("click", () => openMedia(Number(b.dataset.openMedia))));
+    $("#dlg-close")?.addEventListener("click", () => dlg.close());
+    $("#dlg-prev")?.addEventListener("click", () => openMedia(mediaIdx - 1));
+    $("#dlg-next")?.addEventListener("click", () => openMedia(mediaIdx + 1));
+    dCopy?.addEventListener("click", () => copyCmd(dCopy.dataset.copy, dCopy));
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dlg.addEventListener("click", (e) => {
+        if (e.target !== dlg) return;
+        const r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      });
+    }
+  }
+
+  // New Year 2027 countdown
+  const NY2027 = Date.UTC(2026, 11, 31, 19, 0, 0);
+  function tickCountdown() {
+    const el = $("#cd-val"); if (!el) return;
+    const diff = NY2027 - Date.now();
+    if (diff <= 0) { el.textContent = I18N[lang].cd_happy; return; }
+    const s = Math.floor(diff / 1000);
+    const d = Math.floor(s / 86400);
+    const h = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    const sc = String(s % 60).padStart(2, "0");
+    el.textContent = `${d}d · ${h}:${m}:${sc}`;
+  }
+  setInterval(tickCountdown, 1000);
+
+  // Language switcher (persisted in localStorage & synced with /vpn/)
+  const langThumb = $("#lang-seg .seg-thumb");
+  function applyLang(l) {
+    lang = I18N[l] ? l : "ru";
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("vv_lang", lang); localStorage.setItem("lang", lang); } catch {}
+    const m = I18N[lang];
+    $$("[data-i18n]").forEach((el) => {
+      const v = m[el.dataset.i18n];
+      if (typeof v === "string") el.textContent = v;
+    });
+    if (searchEl) searchEl.placeholder = m.cmd_ph;
+    $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    if (langThumb) langThumb.style.transform = `translateX(${(lang === "uz" ? 1 : (lang === "en" ? 2 : 0)) * 100}%)`;
+    renderTasks(false); renderCats(); renderCmdText(); filterCmds(); tickCountdown();
+  }
+  $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang(lang);
+
+  // Unified Scroll Progress + Floating Dock + Active Nav Sync (single handler!)
+  const spBar = $("#scroll-progress");
+  const dock = $("#scrub-tabbar"), lens = $("#tab-lens");
+  const dockLinks = $$("#scrub-tabbar a[data-tab-link]");
+  const hdrLinks = $$('.nav-links a[href^="#"]');
+  const sections = dockLinks.map((a) => document.getElementById(a.dataset.tabLink)).filter(Boolean);
+  let rafScroll = false;
+  function syncScroll() {
+    rafScroll = false;
+    const y = scrollY;
+    if (spBar && !CSS.supports("animation-timeline", "scroll()")) {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      spBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    }
+    if (dock) {
+      const threshold = innerWidth <= 820 ? 110 : 220;
+      dock.classList.toggle("vv-dock-hide", y < threshold);
+    }
+    let activeId = null;
+    for (const sec of sections) { if (sec.offsetTop <= y + 180) activeId = sec.id; }
+    if (!activeId && y > 90 && sections[0]) activeId = sections[0].id;
+    dockLinks.forEach((a) => {
+      const on = a.dataset.tabLink === activeId;
+      a.classList.toggle("active", on);
+      if (on && lens) { lens.style.inlineSize = `${a.offsetWidth}px`; lens.style.transform = `translateX(${a.offsetLeft}px)`; lens.style.opacity = "1"; }
+    });
+    hdrLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+  }
+  addEventListener("scroll", () => { if (!rafScroll) { rafScroll = true; requestAnimationFrame(syncScroll); } }, { passive: true });
+  addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
+  syncScroll();
+
+  // Single 30 FPS Adaptive Crystal Snow Engine
+  const cv = $("#vv-snow-crystal");
+  if (cv && !reduceMotion && !saveData) {
+    const ctx = cv.getContext("2d");
+    let w = 0, h = 0, dpr = 1, flakes = [], sprites = [], spTh = "", raf = 0, run = false, lastTs = 0;
+    const mkSprites = (light) => {
+      const col = light ? "rgba(59,130,246,0.72)" : "rgba(235,244,255,0.92)";
+      const glow = light ? "rgba(96,165,250,0.32)" : "rgba(236,200,126,0.55)";
+      const cr = (sz, det) => {
+        const c = document.createElement("canvas"); c.width = c.height = sz;
+        const g = c.getContext("2d"); g.translate(sz / 2, sz / 2);
+        g.strokeStyle = col; g.lineCap = "round"; g.lineWidth = Math.max(1.2, sz * 0.048);
+        g.shadowColor = glow; g.shadowBlur = sz * 0.14;
+        const R = sz * 0.36;
+        for (let i = 0; i < 6; i++) {
+          g.save(); g.rotate((Math.PI * 2 * i) / 6);
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R); g.stroke();
+          if (det) {
+            for (const f of [0.46, 0.74]) {
+              const y = -R * f, b = R * (f < 0.6 ? 0.3 : 0.2);
+              g.beginPath(); g.moveTo(0, y); g.lineTo(-b, y - b * 0.75); g.stroke();
+              g.beginPath(); g.moveTo(0, y); g.lineTo(b, y - b * 0.75); g.stroke();
+            }
+          }
+          g.restore();
+        }
+        return c;
+      };
+      const orb = (sz) => {
+        const c = document.createElement("canvas"); c.width = c.height = sz;
+        const g = c.getContext("2d"), gr = g.createRadialGradient(sz / 2, sz / 2, 0, sz / 2, sz / 2, sz / 2);
+        gr.addColorStop(0, light ? "rgba(59,130,246,0.4)" : "rgba(249,228,183,0.9)");
+        gr.addColorStop(0.55, light ? "rgba(147,197,253,0.16)" : "rgba(195,226,255,0.32)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr; g.beginPath(); g.arc(sz / 2, sz / 2, sz / 2, 0, 6.283); g.fill();
+        return c;
+      };
+      return [cr(44, true), cr(32, false), orb(18)];
+    };
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, (lowEnd || innerWidth < 640) ? 1.25 : 1.5);
+      w = innerWidth; h = innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const n = (innerWidth < 640 || lowEnd) ? 16 : 34;
+      if (flakes.length !== n) {
+        flakes = Array.from({ length: n }, () => {
+          const k = Math.random() < 0.44 ? 0 : (Math.random() < 0.55 ? 1 : 2);
+          return {
+            x: Math.random() * w, y: Math.random() * h,
+            sz: k === 0 ? 11 + Math.random() * 13 : (k === 1 ? 8 + Math.random() * 8 : 4 + Math.random() * 5),
+            vy: k === 2 ? 0.8 + Math.random() * 1.1 : 0.6 + Math.random() * 1.0,
+            vx: (Math.random() - 0.5) * 0.5, ang: Math.random() * 6.283,
+            spin: (Math.random() - 0.5) * 0.022, sway: Math.random() * 6.283,
+            a: k === 2 ? 0.36 + Math.random() * 0.4 : 0.42 + Math.random() * 0.46, k,
+          };
+        });
+      }
+    };
+    const draw = (ts) => {
+      if (!run) return;
+      raf = requestAnimationFrame(draw);
+      if (ts - lastTs < 32) return;
+      lastTs = ts;
+      const th = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      if (spTh !== th) { spTh = th; sprites = mkSprites(th === "light"); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const la = th === "light" ? 0.46 : 0.85;
+      for (const f of flakes) {
+        f.sway += 0.022; f.y += f.vy; f.x += f.vx + Math.sin(f.sway) * 0.52; f.ang += f.spin;
+        if (f.y > h + 24) { f.y = -22; f.x = Math.random() * w; }
+        if (f.x > w + 24) f.x = -22; if (f.x < -24) f.x = w + 22;
+        ctx.globalAlpha = f.a * la;
+        if (f.k === 2) ctx.setTransform(dpr, 0, 0, dpr, f.x * dpr, f.y * dpr);
+        else { const cs = Math.cos(f.ang) * dpr, sn = Math.sin(f.ang) * dpr; ctx.setTransform(cs, sn, -sn, cs, f.x * dpr, f.y * dpr); }
+        ctx.drawImage(sprites[f.k], -f.sz / 2, -f.sz / 2, f.sz, f.sz);
+      }
+      ctx.globalAlpha = 1;
+    };
+    const syncSnow = () => {
+      const want = !document.hidden;
+      if (want && !run) { resize(); lastTs = 0; run = true; raf = requestAnimationFrame(draw); }
+      else if (!want && run) { run = false; cancelAnimationFrame(raf); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+    };
+    addEventListener("resize", () => run && resize(), { passive: true });
+    document.addEventListener("visibilitychange", syncSnow);
+    syncSnow();
+  }
+})();
