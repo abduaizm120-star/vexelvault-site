@@ -122,6 +122,12 @@
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 520px;
   }
+  @supports not (content-visibility: auto) {
+    .deferred { contain: layout style paint; }
+  }
+  html.vv-paused *, html.vv-paused *::before, html.vv-paused *::after {
+    animation-play-state: paused !important;
+  }
 }
 
 @layer components {
@@ -137,14 +143,14 @@
     }
   }
 
-  /* Ambient Winter Aurora + Snow */
+  /* Zero-Cost Static Winter Aurora + Lightweight Snow */
   .aurora-bg {
-    position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
-    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(620px circle at 18% -6%, var(--orb-a), transparent 64%),
+      radial-gradient(540px circle at 88% 106%, var(--orb-b), transparent 64%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
   }
-  .orb { position: absolute; border-radius: 50%; filter: blur(88px); }
-  .orb-1 { inline-size: 540px; block-size: 540px; background: var(--orb-a); top: -190px; left: 10%; }
-  .orb-2 { inline-size: 440px; block-size: 440px; background: var(--orb-b); bottom: -160px; right: 6%; }
   #vv-snow-crystal { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 38; }
 
   /* Visible Festive Holiday Garland */
@@ -160,14 +166,14 @@
     content: ""; position: absolute; inset-block-start: -3px; left: 50%; transform: translateX(-50%);
     inline-size: 5px; block-size: 4px; border-radius: 2px; background: rgba(148, 163, 184, 0.7);
   }
-  .b-gold { background: #ffe49e; box-shadow: 0 0 12px 3px rgba(236, 200, 126, 0.72); }
-  .b-ice { background: #93ddff; box-shadow: 0 0 12px 3px rgba(125, 211, 252, 0.68); }
-  .b-pine { background: #5eeea0; box-shadow: 0 0 12px 3px rgba(74, 222, 128, 0.62); }
-  .b-ruby { background: #ff8097; box-shadow: 0 0 12px 3px rgba(251, 113, 133, 0.65); }
-  html[data-theme="light"] .b-gold { background: #e09f1f; box-shadow: 0 0 10px 2px rgba(224, 159, 31, 0.45); }
-  html[data-theme="light"] .b-ice { background: #2563eb; box-shadow: 0 0 10px 2px rgba(37, 99, 235, 0.4); }
-  html[data-theme="light"] .b-pine { background: #059669; box-shadow: 0 0 10px 2px rgba(5, 150, 105, 0.38); }
-  html[data-theme="light"] .b-ruby { background: #e11d48; box-shadow: 0 0 10px 2px rgba(225, 29, 72, 0.38); }
+  .b-gold { background: #ffe49e; box-shadow: 0 0 7px 1px rgba(236, 200, 126, 0.6); }
+  .b-ice { background: #93ddff; box-shadow: 0 0 7px 1px rgba(125, 211, 252, 0.56); }
+  .b-pine { background: #5eeea0; box-shadow: 0 0 7px 1px rgba(74, 222, 128, 0.52); }
+  .b-ruby { background: #ff8097; box-shadow: 0 0 7px 1px rgba(251, 113, 133, 0.55); }
+  html[data-theme="light"] .b-gold { background: #e09f1f; box-shadow: 0 0 5px 1px rgba(224, 159, 31, 0.35); }
+  html[data-theme="light"] .b-ice { background: #2563eb; box-shadow: 0 0 5px 1px rgba(37, 99, 235, 0.32); }
+  html[data-theme="light"] .b-pine { background: #059669; box-shadow: 0 0 5px 1px rgba(5, 150, 105, 0.3); }
+  html[data-theme="light"] .b-ruby { background: #e11d48; box-shadow: 0 0 5px 1px rgba(225, 29, 72, 0.3); }
 
   /* Card-Top Mini Garland Trim & Glowing Holiday Trees */
   .card-garland {
@@ -184,41 +190,49 @@
   }
   .banner-mini-tree {
     position: absolute; right: 18px; bottom: 8px; z-index: 2; pointer-events: none;
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55));
   }
   .vv-corner-tree {
     position: fixed; right: 16px; bottom: 16px; z-index: 36; pointer-events: none;
-    opacity: 0.92; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.42));
+    opacity: 0.9;
   }
-  html[data-theme="light"] .vv-corner-tree { opacity: 0.88; filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.16)); }
+  html[data-theme="light"] .vv-corner-tree { opacity: 0.85; }
 
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes twinkle { 0%, 100% { opacity: 0.98; } 50% { opacity: 0.36; } }
-    @keyframes starGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.92); } }
-    .bulb, .cg-b { animation: twinkle calc(2.4s + var(--i) * 0.2s) ease-in-out infinite; animation-delay: calc(var(--i) * -0.35s); }
-    .t-orn.o1 { animation: twinkle 2.3s ease-in-out infinite; }
-    .t-orn.o2 { animation: twinkle 2.8s ease-in-out -0.9s infinite; }
-    .t-orn.o3 { animation: twinkle 3.1s ease-in-out -1.6s infinite; }
-    .tree-star-halo { transform-box: fill-box; transform-origin: center; animation: starGlow 2.8s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.96; } 50% { opacity: 0.42; } }
+    @keyframes starGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.58; } }
+    .bulb, .cg-b { animation: twinkle calc(2.6s + var(--i) * 0.2s) ease-in-out infinite; animation-delay: calc(var(--i) * -0.35s); }
+    .t-orn.o1 { animation: twinkle 2.5s ease-in-out infinite; }
+    .t-orn.o2 { animation: twinkle 3s ease-in-out -0.9s infinite; }
+    .t-orn.o3 { animation: twinkle 3.3s ease-in-out -1.6s infinite; }
+    .tree-star-halo { animation: starGlow 3s ease-in-out infinite; }
   }
 
-  /* Unified Glass & Surface */
+  /* Unified Fast Surfaces — GPU blur ONLY on compact fixed bars! */
   .lg-glass {
-    background: var(--card);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px var(--rim), var(--shadow);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
-    backdrop-filter: blur(22px) saturate(155%);
-    transition: transform 0.26s var(--spring);
+    background: var(--card-solid);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px var(--rim), var(--shadow);
+    contain: layout style;
+  }
+  .glass-dock, .scrub-tabbar {
+    background: rgba(13, 21, 36, 0.86);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    contain: none;
   }
   html[data-theme="light"] .lg-glass {
+    background: #ffffff;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px var(--rim), var(--shadow);
   }
+  html[data-theme="light"] .glass-dock,
+  html[data-theme="light"] .scrub-tabbar {
+    background: rgba(255, 255, 255, 0.9);
+  }
   .surface {
-    background: var(--card);
+    background: var(--card-solid);
     border: 1px solid var(--rim-soft);
     border-radius: var(--radius-lg);
-    contain: layout style;
-    transition: transform 0.28s var(--spring), border-color 0.2s var(--ease);
+    contain: layout style paint;
+    transition: transform 0.22s var(--ease), border-color 0.18s var(--ease);
   }
   .surface:hover { border-color: var(--rim-strong); }
 
@@ -627,19 +641,18 @@
   .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .footer-priv { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 14px; opacity: 0.88; }
 
-  /* Floating Bottom Dock — iOS 27 Liquid Glass Scrubbing */
+  /* Floating Bottom Dock — Smooth Interactive Button Scrubbing */
   .scrub-tabbar {
     position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0)); z-index: 50;
     transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px;
     padding: 5px; border-radius: 999px;
     touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
-    transition: opacity 0.22s var(--ease), transform 0.26s var(--spring);
+    transition: transform 0.24s var(--spring);
   }
   .scrub-tabbar.is-scrubbing {
     cursor: grabbing;
-    transform: translateX(-50%) scale(1.035);
+    transform: translateX(-50%) scale(1.03);
   }
-  .scrub-tabbar.vv-dock-hide { opacity: 0; pointer-events: none; transform: translate(-50%, 16px) scale(0.95); }
   .tab-lens {
     position: absolute; top: 5px; bottom: 5px; left: 0; z-index: 0; border-radius: 999px; pointer-events: none;
     background: var(--accent-soft); border: 1px solid var(--rim); opacity: 0;
@@ -718,161 +731,47 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* Zero-Lag Compositor Animations (transform + opacity only!) */
+  /* Lightweight GPU Accents (zero layout thrash, zero popups!) */
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes vv-rise {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
     @keyframes vv-dot-breathe {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.48; transform: scale(0.82); }
-    }
-    @keyframes vv-orb-a {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(28px, 18px, 0); }
-    }
-    @keyframes vv-orb-b {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(-24px, -16px, 0); }
-    }
-    @keyframes vv-emblem-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes vv-faq-in {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes vv-hero-breathe {
-      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.04) translate3d(0, -4px, 0); }
-    }
-    @keyframes vv-orb-float {
-      0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
-      50% { transform: scale(1.08) translate3d(-10px, -6px, 0); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
     }
     @keyframes vv-spin-slow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     @keyframes vv-sparkle {
-      0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.65); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
-    }
-    @keyframes vv-sheen-sweep {
-      0%, 62% { transform: translateX(-140%); }
-      100% { transform: translateX(140%); }
-    }
-    @keyframes vv-card-img-breathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.024); }
+      0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(0.75); }
+      50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15); }
     }
     @keyframes vv-play-pulse {
-      0% { transform: scale(0.65); opacity: 0.82; }
-      100% { transform: scale(2.05); opacity: 0; }
+      0% { transform: scale(0.7); opacity: 0.72; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
     @keyframes vv-eq-bar {
-      0%, 100% { transform: scaleY(0.28); }
+      0%, 100% { transform: scaleY(0.3); }
       50% { transform: scaleY(1); }
     }
 
-    /* Live Card Animations (all 4 visual card blocks — 100% GPU compositor!) */
-    html:not([data-motion="quiet"]) .hero-art { animation: vv-hero-breathe 12s ease-in-out infinite; }
-    html:not([data-motion="quiet"]) .vpn-banner-pic img { animation: vv-orb-float 11s ease-in-out infinite; }
-    html:not([data-motion="quiet"]) .vpn-orb-ring { animation: vv-spin-slow 18s linear infinite; }
-    html:not([data-motion="quiet"]) .fx-spark { animation: vv-sparkle 2.4s ease-in-out var(--d, 0s) infinite; }
-    html:not([data-motion="quiet"]) .live-dot { animation: vv-dot-breathe 2.2s ease-in-out infinite; }
-    html:not([data-motion="quiet"]) .card-sheen { animation: vv-sheen-sweep 5.6s var(--ease) calc(var(--ci, 0) * -1.35s) infinite; }
-    html:not([data-motion="quiet"]) .card-shot img,
-    html:not([data-motion="quiet"]) .feat-img-btn img { animation: vv-card-img-breathe 9s ease-in-out calc(var(--ci, 0) * -2.2s) infinite; }
-    html:not([data-motion="quiet"]) .fx-play-ring.r1 { animation: vv-play-pulse 2.4s var(--ease) infinite; }
-    html:not([data-motion="quiet"]) .fx-play-ring.r2 { animation: vv-play-pulse 2.4s var(--ease) 1.2s infinite; }
-    html:not([data-motion="quiet"]) .fx-vinyl-spin { animation: vv-spin-slow 7.5s linear infinite; }
+    html:not([data-motion="quiet"]) .vpn-orb-ring { animation: vv-spin-slow 20s linear infinite; }
+    html:not([data-motion="quiet"]) .fx-spark { animation: vv-sparkle 2.8s ease-in-out var(--d, 0s) infinite; }
+    html:not([data-motion="quiet"]) .live-dot,
+    html:not([data-motion="quiet"]) .status-dot { animation: vv-dot-breathe 2.6s ease-in-out infinite; }
+    html:not([data-motion="quiet"]) .fx-play-ring.r1 { animation: vv-play-pulse 2.6s var(--ease) infinite; }
+    html:not([data-motion="quiet"]) .fx-play-ring.r2 { animation: vv-play-pulse 2.6s var(--ease) 1.3s infinite; }
+    html:not([data-motion="quiet"]) .fx-vinyl-spin { animation: vv-spin-slow 9s linear infinite; }
     html:not([data-motion="quiet"]) .fx-eq i:nth-child(1) { animation: vv-eq-bar 0.9s ease-in-out infinite; }
     html:not([data-motion="quiet"]) .fx-eq i:nth-child(2) { animation: vv-eq-bar 0.72s ease-in-out -0.2s infinite; }
     html:not([data-motion="quiet"]) .fx-eq i:nth-child(3) { animation: vv-eq-bar 1.05s ease-in-out -0.45s infinite; }
     html:not([data-motion="quiet"]) .fx-eq i:nth-child(4) { animation: vv-eq-bar 0.8s ease-in-out -0.6s infinite; }
     html:not([data-motion="quiet"]) .fx-eq i:nth-child(5) { animation: vv-eq-bar 0.95s ease-in-out -0.3s infinite; }
-    .tilt-card { transition: transform 0.24s var(--ease), border-color 0.2s var(--ease); }
-
-    html:not([data-motion="quiet"]) .status-dot { animation: vv-dot-breathe 2.6s ease-in-out infinite; }
-    html:not([data-motion="quiet"]) .hero-emblem-wrap { animation: vv-rise 0.52s var(--ease) backwards; }
-    html:not([data-motion="quiet"]) .status-pill { animation: vv-rise 0.52s var(--ease) 0.05s backwards; }
-    html:not([data-motion="quiet"]) .hero-title { animation: vv-rise 0.58s var(--ease) 0.1s backwards; }
-    html:not([data-motion="quiet"]) .hero-sub { animation: vv-rise 0.58s var(--ease) 0.15s backwards; }
-    html:not([data-motion="quiet"]) .hero-actions { animation: vv-rise 0.58s var(--ease) 0.2s backwards; }
-    html:not([data-motion="quiet"]) .metric-ribbon { animation: vv-rise 0.58s var(--ease) 0.25s backwards; }
-    html:not([data-motion="quiet"]) .surface-frame { animation: vv-rise 0.65s var(--ease) 0.3s backwards; }
-    html:not([data-motion="quiet"]) .faq-item[open] p { animation: vv-faq-in 0.24s var(--ease); }
-
-    @media (min-width: 821px) {
-      html:not([data-motion="quiet"]) .orb-1 { animation: vv-orb-a 18s ease-in-out infinite; }
-      html:not([data-motion="quiet"]) .orb-2 { animation: vv-orb-b 22s ease-in-out infinite; }
-      html:not([data-motion="quiet"]) .hero-emblem { animation: vv-emblem-float 5.2s ease-in-out infinite; }
-    }
-
-    /* Native Scroll-Driven Compositor Reveals (Zero JS overhead!) */
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes vv-scroll-reveal {
-        from { opacity: 0; transform: translateY(20px) scale(0.985); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-      }
-      html:not([data-motion="quiet"]) :is(.vpn-showcase, .card-shot, .feat-card, .bento-card, .tasks-shell, .faq-item) {
-        animation: vv-scroll-reveal linear both;
-        animation-timeline: view(block);
-        animation-range: entry 0% entry 34%;
-      }
-    }
-
-    /* IntersectionObserver fallback class for browsers without scroll-driven animations */
-    .vv-reveal-init { opacity: 0; transform: translateY(18px) scale(0.985); }
-    .vv-reveal-init.vv-in {
-      opacity: 1; transform: translateY(0) scale(1);
-      transition: opacity 0.48s var(--ease), transform 0.54s var(--ease);
-    }
-
-    /* iOS 27 Liquid Glass Specular Glare + Tactile Tap Ripple & Micro-Sparks */
-    .lg-specular {
-      background-image: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), rgba(249, 228, 183, 0.14), transparent 65%);
-    }
-    html[data-theme="light"] .lg-specular {
-      background-image: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), rgba(37, 99, 235, 0.09), transparent 65%);
-    }
-    .vv-tap-fx {
-      position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none;
-      width: 0; height: 0;
-    }
-    .vv-tap-ring {
-      position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%;
-      border: 1.8px solid var(--accent);
-      background: radial-gradient(circle, rgba(249, 228, 183, 0.28) 0%, transparent 68%);
-      box-shadow: 0 0 14px rgba(142, 208, 255, 0.45);
-      animation: vv-tap-ring-out 0.42s var(--ease) forwards;
-    }
-    .vv-tap-fx.is-gold .vv-tap-ring {
-      border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(236, 200, 126, 0.65);
-    }
-    .vv-tap-spark {
-      position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--gold-hi); box-shadow: 0 0 8px var(--gold);
-      animation: vv-tap-spark-out 0.42s var(--ease) forwards;
-    }
-    .vv-tap-spark.s-ice { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    @keyframes vv-tap-ring-out {
-      0% { transform: scale(0.18); opacity: 0.95; }
-      100% { transform: scale(1.75); opacity: 0; }
-    }
-    @keyframes vv-tap-spark-out {
-      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-      100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.1); opacity: 0; }
-    }
   }
 }
 
 @media (max-width: 820px) {
   .nav-links, .vv-corner-tree { display: none; }
+  .glass-dock, .scrub-tabbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .banner-mini-tree { width: 58px; height: 78px; right: 10px; bottom: 6px; opacity: 0.92; }
   .vpn-dl-grid, .feat-visuals, .bento-grid, .cards-gallery, .cmd-grid { grid-template-columns: 1fr; }
   .vpn-visual-banner { min-block-size: 230px; }

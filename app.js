@@ -56,8 +56,6 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Все данные защищены и конфиденциальны",
       copied: "Скопировано: ",
-      snd_on: "🔊 Звуки iOS 27 ВКЛ", snd_off: "🔇 Звуки ВЫКЛ",
-      th_day: "☀ Дневная тема", th_night: "☾ Ночная тема",
       cats: { all: "Все", mod: "Модерация", cfg: "Медиа", prof: "Профиль", eco: "Экономика", fun: "РП и Фан", win: "Зима" },
       rank: (r) => (r === 0 ? "Все" : `Ранг ${r}+`),
     },
@@ -107,8 +105,6 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Barcha ma'lumotlar himoyalangan va maxfiy",
       copied: "Nusxalandi: ",
-      snd_on: "🔊 iOS 27 tovushlar YOQILDI", snd_off: "🔇 Tovushlar O'CHIRILDI",
-      th_day: "☀ Kunduzgi mavzu", th_night: "☾ Tungi mavzu",
       cats: { all: "Barchasi", mod: "Moderatsiya", cfg: "Media", prof: "Profil", eco: "Iqtisod", fun: "RP/Fan", win: "Qish" },
       rank: (r) => (r === 0 ? "Barcha" : `${r}+ daraja`),
     },
@@ -158,8 +154,6 @@
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 All data is protected and private",
       copied: "Copied: ",
-      snd_on: "🔊 iOS 27 Sounds ON", snd_off: "🔇 Sounds OFF",
-      th_day: "☀ Day theme", th_night: "☾ Night theme",
       cats: { all: "All", mod: "Moderation", cfg: "Media", prof: "Profile", eco: "Economy", fun: "RP & Fun", win: "Winter" },
       rank: (r) => (r === 0 ? "All" : `Rank ${r}+`),
     },
@@ -216,21 +210,14 @@
   })();
   let cat = "all", query = "", mediaIdx = 0;
 
-  let toastTimer = null, islandTimer = null;
+  let toastTimer = null;
   function notify(msg) {
-    const t = $("#toast"), isl = $("#dynamic-island"), txt = $("#island-text");
-    if (isl && txt) {
-      txt.textContent = msg;
-      isl.classList.add("island-active");
-      clearTimeout(islandTimer);
-      islandTimer = setTimeout(() => { isl.classList.remove("island-active"); txt.textContent = I18N[lang].hero_pill; }, 1800);
-    }
-    if (t) {
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
-    }
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
   }
 
   async function copyCmd(raw, el) {
@@ -240,7 +227,7 @@
       try { document.execCommand("copy"); } catch {} ta.remove();
     }
     if (el) { el.classList.add("is-copied"); setTimeout(() => el.classList.remove("is-copied"), 900); }
-    sfx.play("connect");
+    sfx.play("ok");
     notify(I18N[lang].copied + clean);
   }
 
@@ -254,9 +241,7 @@
   };
   applyTheme(document.documentElement.dataset.theme || "dark");
   $("#theme-toggle")?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    applyTheme(next);
-    notify(next === "light" ? I18N[lang].th_day : I18N[lang].th_night);
+    applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
   });
   addEventListener("storage", (e) => { if (e.key === "color-scheme" && e.newValue) applyTheme(e.newValue); });
 
@@ -367,9 +352,12 @@
     }
   }
 
-  // New Year 2027 countdown
+  // New Year 2027 countdown (only ticks when visible on screen!)
   const NY2027 = Date.UTC(2026, 11, 31, 19, 0, 0);
+  const cdWrap = $("#ny-countdown");
+  let cdVisible = true;
   function tickCountdown() {
+    if (document.hidden || !cdVisible) return;
     const el = $("#cd-val"); if (!el) return;
     const diff = NY2027 - Date.now();
     if (diff <= 0) { el.textContent = I18N[lang].cd_happy; return; }
@@ -379,6 +367,9 @@
     const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
     const sc = String(s % 60).padStart(2, "0");
     el.textContent = `${d}d · ${h}:${m}:${sc}`;
+  }
+  if (cdWrap && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { cdVisible = !!es[0]?.isIntersecting; if (cdVisible) tickCountdown(); }).observe(cdWrap);
   }
   setInterval(tickCountdown, 1000);
 
@@ -401,7 +392,7 @@
   $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
   applyLang(lang);
 
-  // Unified Scroll Progress + Floating Dock + Active Nav Sync (single handler!)
+  // Unified Scroll Progress + Active Nav Sync (dock stays calm, never pops in/out!)
   const spBar = $("#scroll-progress");
   const dock = $("#scrub-tabbar"), lens = $("#tab-lens");
   const dockLinks = $$("#scrub-tabbar a[data-tab-link]");
@@ -415,13 +406,9 @@
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       spBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
     }
-    if (dock && !dockScrubbing) {
-      const threshold = innerWidth <= 820 ? 110 : 220;
-      dock.classList.toggle("vv-dock-hide", y < threshold);
-    }
     let activeId = null;
     for (const sec of sections) { if (sec.offsetTop <= y + 180) activeId = sec.id; }
-    if (!activeId && y > 90 && sections[0]) activeId = sections[0].id;
+    if (!activeId && sections[0]) activeId = sections[0].id;
     dockLinks.forEach((a) => {
       const on = a.dataset.tabLink === activeId;
       a.classList.toggle("active", on);
@@ -433,62 +420,74 @@
   addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
   syncScroll();
 
-  // Gemini Studio iOS 27 Liquid Glass Audio Engine (0ms latency pre-rendered AudioBuffers)
-  const SFX_RECIPE = {
-    tap:     { d: 42,  g: 0.52, tr: [3000, 0.22, 3.5], ps: [[1400, 820, 0.65, 20, 0]] },
-    primary: { d: 125, g: 0.62, tr: [2200, 0.18, 6.0], ps: [[523.25, 1046.5, 0.8, 90, 0], [659.25, 1318.5, 0.5, 75, 15]] },
-    toggle:  { d: 52,  g: 0.48, tr: [4200, 0.30, 2.0], ps: [[1850, 950, 0.7, 25, 0]] },
-    connect: { d: 235, g: 0.65, tr: [2600, 0.15, 8.0], ps: [[523.25, 523.25, 0.6, 120, 0], [659.25, 659.25, 0.7, 140, 60], [783.99, 1567.98, 0.9, 180, 120]] },
-  };
+  // Reliable Zero-Lag Web Audio Click Engine (Chrome, Safari, iOS, Android)
   let soundOn = (() => { try { return localStorage.getItem("vv_sound") !== "off"; } catch { return true; } })();
   const sfx = (() => {
-    let ctx = null, bufs = {};
-    const build = (spec) => {
-      const sr = ctx.sampleRate, n = Math.ceil((spec.d / 1000) * sr);
-      const ab = ctx.createBuffer(1, n, sr), ch = ab.getChannelData(0);
-      if (spec.tr) {
-        const [tf, ta, tdMs] = spec.tr, td = tdMs / 1000;
-        let seed = 1337;
-        for (let i = 0; i < Math.min(n, Math.ceil(td * 6 * sr)); i++) {
-          const t = i / sr; seed = (seed * 16807) % 2147483647;
-          const ns = (seed / 1073741823.5) - 1;
-          const env = Math.sin(Math.min(1, t / 0.0008) * Math.PI * 0.5) * Math.exp(-t / td);
-          ch[i] += (Math.sin(6.283185 * tf * t) * 0.72 + ns * 0.28) * env * ta;
-        }
-      }
-      for (const [f0, f1, amp, decMs, delMs] of spec.ps) {
-        const dec = decMs / 1000, st = Math.floor((delMs / 1000) * sr);
-        let ph = 0;
-        for (let i = st; i < n; i++) {
-          const t = (i - st) / sr, u = Math.min(1, t / (dec * 2.5));
-          ph += (6.283185 * f0 * Math.pow(f1 / f0, u)) / sr;
-          const env = Math.min(1, t / 0.0022) * Math.exp(-t / dec);
-          ch[i] += (Math.sin(ph) * 0.92 + Math.sin(ph * 2.003) * 0.08 * Math.exp(-t / (dec * 0.45))) * env * amp;
-        }
-      }
-      let pk = 0.001; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(ch[i]));
-      const sc = (0.34 * spec.g) / pk, fd = Math.min(n, Math.floor(0.005 * sr));
-      for (let i = 0; i < n; i++) {
-        let v = Math.tanh(ch[i] * sc * 1.15);
-        if (i >= n - fd) v *= (n - 1 - i) / fd;
-        ch[i] = v;
-      }
-      return ab;
+    let ctx = null, unlocked = false, lastTs = 0;
+    const getCtx = () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      return ctx;
     };
+    const unlock = () => {
+      if (unlocked && ctx && ctx.state === "running") return;
+      const c = getCtx();
+      if (!c) return;
+      try {
+        if (c.state !== "running") c.resume().catch(() => {});
+        const b = c.createBuffer(1, 1, 22050);
+        const s = c.createBufferSource();
+        s.buffer = b; s.connect(c.destination); s.start(0);
+        unlocked = true;
+      } catch {}
+    };
+    ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, unlock, { passive: true, capture: true }));
+
+    const tone = (c, f0, f1, dur, vol, delay = 0, type = "sine") => {
+      const t0 = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f0, t0);
+      if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(vol, t0 + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.01);
+    };
+
+    const fire = (c, kind) => {
+      if (kind === "primary") {
+        tone(c, 587.3, 880, 0.085, 0.24, 0, "triangle");
+        tone(c, 1174.7, 1318.5, 0.07, 0.12, 0.015, "sine");
+      } else if (kind === "toggle") {
+        tone(c, 980, 620, 0.036, 0.2, 0, "triangle");
+      } else if (kind === "ok") {
+        tone(c, 587.3, 587.3, 0.08, 0.2, 0, "sine");
+        tone(c, 880, 1046.5, 0.12, 0.22, 0.06, "sine");
+      } else {
+        tone(c, 680, 420, 0.048, 0.22, 0, "triangle");
+      }
+    };
+
     return {
-      play(name = "tap") {
-        if (!soundOn) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
+      play(kind = "tap", force = false) {
+        if (!soundOn && !force) return;
+        const now = performance.now();
+        if (now - lastTs < 32) return;
+        lastTs = now;
+        const c = getCtx();
+        if (!c) return;
         try {
-          if (!ctx) ctx = new AC();
-          if (ctx.state === "suspended") ctx.resume().catch(() => {});
-          if (!bufs[name] && SFX_RECIPE[name]) bufs[name] = build(SFX_RECIPE[name]);
-          if (!bufs[name]) return;
-          const src = ctx.createBufferSource();
-          src.buffer = bufs[name];
-          src.connect(ctx.destination);
-          src.start();
+          if (c.state === "running") {
+            fire(c, kind);
+          } else {
+            c.resume().then(() => { if (soundOn || force) fire(c, kind); }).catch(() => {});
+          }
         } catch {}
       },
     };
@@ -505,46 +504,20 @@
     soundOn = !soundOn;
     try { localStorage.setItem("vv_sound", soundOn ? "on" : "off"); } catch {}
     syncSoundBtn();
-    if (soundOn) sfx.play("toggle");
-    notify(soundOn ? I18N[lang].snd_on : I18N[lang].snd_off);
+    if (soundOn) sfx.play("toggle", true);
   });
 
-  // iOS 27 Liquid Glass Visual Tap Ripple + Micro-Spark Burst (60fps GPU, auto-cleaned)
-  const spawnTapFx = (x, y, isGold) => {
-    if (reduceMotion || document.documentElement.dataset.motion === "quiet" || (!x && !y)) return;
-    const host = document.createElement("span");
-    host.className = "vv-tap-fx" + (isGold ? " is-gold" : "");
-    host.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-    const ring = document.createElement("span");
-    ring.className = "vv-tap-ring";
-    host.appendChild(ring);
-    const cnt = isGold ? 6 : 4;
-    for (let i = 0; i < cnt; i++) {
-      const sp = document.createElement("span");
-      sp.className = "vv-tap-spark" + (i % 2 ? " s-ice" : "");
-      const ang = (6.283185 * i) / cnt + (Math.random() - 0.5) * 0.45;
-      const dist = (isGold ? 24 : 18) + Math.random() * 14;
-      sp.style.setProperty("--dx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
-      sp.style.setProperty("--dy", `${(Math.sin(ang) * dist).toFixed(1)}px`);
-      host.appendChild(sp);
-    }
-    document.body.appendChild(host);
-    setTimeout(() => host.remove(), 450);
-  };
-
-  document.addEventListener("pointerdown", (e) => {
+  // Single clean sound per click (never double-fires, guaranteed Safari/iOS unlock!)
+  document.addEventListener("click", (e) => {
     const el = e.target.closest("button, a, .cat-pill, .cmd-card, summary, .task-check-wrap");
-    if (!el) return;
+    if (!el || el.id === "sound-toggle" || el.matches(".cmd-card, .copy-inline")) return;
     const isPrimary = !!el.closest(".btn-gold, .vv-vpn-cta");
-    const isToggle = !!el.closest("#theme-toggle, #sound-toggle, .lang-btn, .cat-pill, .task-check-wrap");
-    if (el.id !== "sound-toggle" && !el.matches(".cmd-card, .copy-inline")) {
-      sfx.play(isPrimary ? "primary" : (isToggle ? "toggle" : "tap"));
-    }
-    spawnTapFx(e.clientX, e.clientY, isPrimary);
-    if (navigator.vibrate) try { navigator.vibrate(isPrimary ? 14 : 7); } catch {}
+    const isToggle = !!el.closest("#theme-toggle, .lang-btn, .cat-pill, .task-check-wrap");
+    sfx.play(isPrimary ? "primary" : (isToggle ? "toggle" : "tap"));
+    if (navigator.vibrate) try { navigator.vibrate(isPrimary ? 10 : 5); } catch {}
   }, { passive: true });
 
-  // iOS 27 Liquid Glass Button Scrubbing ("перемотка кнопок") — Floating Dock, Language Seg & Category Pills
+  // Smooth Interactive Button Scrubbing — Floating Dock, Language Switcher & Category Pills
   if (dock && lens) {
     const dockItems = $$("#scrub-tabbar > a, #scrub-tabbar > .tb-top");
     dockItems.forEach((it) => it.setAttribute("draggable", "false"));
@@ -567,7 +540,7 @@
       if (raw < minX) raw = minX + (raw - minX) * 0.25;
       else if (raw > maxX) raw = maxX + (raw - maxX) * 0.25;
       lens.style.inlineSize = `${w}px`;
-      lens.style.transform = `translate3d(${raw.toFixed(1)}px, 0, 0) scaleY(1.16)`;
+      lens.style.transform = `translate3d(${raw.toFixed(1)}px, 0, 0) scaleY(1.14)`;
       lens.style.opacity = "1";
     };
     dock.addEventListener("pointerdown", (e) => {
@@ -590,9 +563,6 @@
         hoverItem.classList.add("is-scrub-hover");
         sfx.play("toggle");
         if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
-        const lbl = hoverItem.id === "tb-top" ? "↑ Top" : hoverItem.textContent.trim();
-        const isl = $("#dynamic-island"), txt = $("#island-text");
-        if (isl && txt) { txt.textContent = `✦ ${lbl}`; isl.classList.add("island-active"); }
       }
     });
     const endDockScrub = (e, commit) => {
@@ -621,11 +591,6 @@
             }
           }
         }
-        clearTimeout(islandTimer);
-        islandTimer = setTimeout(() => {
-          $("#dynamic-island")?.classList.remove("island-active");
-          const txt = $("#island-text"); if (txt) txt.textContent = I18N[lang].hero_pill;
-        }, 1200);
       }
     };
     addEventListener("pointerup", (e) => endDockScrub(e, true));
@@ -633,7 +598,7 @@
     dock.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 
-  // iOS 27 Language Segmented Scrubbing (RU · UZ · EN)
+  // Language Segmented Scrubbing (RU · UZ · EN)
   const langSeg = $("#lang-seg");
   if (langSeg && langThumb) {
     const langs = ["ru", "uz", "en"];
@@ -653,14 +618,14 @@
       const cell = Math.max(1, (r.width - 6) / 3);
       let px = e.clientX - r.left - 3 - cell / 2;
       px = Math.max(-4, Math.min(cell * 2 + 4, px));
-      langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.14)`;
+      langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.12)`;
       const idx = Math.max(0, Math.min(2, Math.floor((e.clientX - r.left - 3) / cell)));
       if (idx !== lIdx) {
         lIdx = idx;
         sfx.play("toggle");
         if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
         applyLang(langs[idx]);
-        langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.14)`;
+        langThumb.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) scaleY(1.12)`;
       }
     });
     const endLang = (e) => {
@@ -678,7 +643,7 @@
     langSeg.addEventListener("click", (e) => { if (lBlock) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 
-  // iOS 27 Category Pills Finger-Scrubbing
+  // Category Pills Finger-Scrubbing
   if (catBox) {
     let cpid = null, cStart = 0, cMoved = false, cLast = "";
     catBox.addEventListener("pointerdown", (e) => {
@@ -707,87 +672,30 @@
     addEventListener("pointercancel", endCat, { passive: true });
   }
 
-  // iOS 27 Liquid Glass Specular Pointer Highlight on Desktop
-  if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".lg-glass, .surface, .vpn-plat-card").forEach((box) => {
-      box.classList.add("lg-specular");
-      let rafL = 0, lx = 50, ly = 50;
-      const paint = () => { rafL = 0; box.style.setProperty("--lx", `${lx}%`); box.style.setProperty("--ly", `${ly}%`); };
-      box.addEventListener("pointermove", (e) => {
-        const r = box.getBoundingClientRect();
-        lx = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
-        ly = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
-        if (!rafL) rafL = requestAnimationFrame(paint);
-      }, { passive: true });
-    });
-  }
+  // Pause CSS animations when tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle("vv-paused", document.hidden);
+  });
 
-  // Lightweight GPU 3D Hover Tilt for Cards (Desktop pointer only, 0 mobile cost)
-  if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".tilt-card").forEach((card) => {
-      let rafT = 0, rx = 0, ry = 0;
-      const applyTilt = () => {
-        rafT = 0;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-      };
-      card.addEventListener("pointermove", (e) => {
-        if (document.documentElement.dataset.motion === "quiet") return;
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-        const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-        rx = (-py * 5.2).toFixed(2);
-        ry = (px * 6.4).toFixed(2);
-        if (!rafT) rafT = requestAnimationFrame(applyTilt);
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => {
-        if (rafT) { cancelAnimationFrame(rafT); rafT = 0; }
-        card.style.transform = "";
-      });
-    });
-  }
-
-  // Scroll-reveal fallback ONLY when native CSS view() timeline is unsupported
-  if (!reduceMotion && !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") && "IntersectionObserver" in window) {
-    const targets = $$(".vpn-showcase, .card-shot, .feat-card, .bento-card, .tasks-shell, .faq-item");
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("vv-in");
-          io.unobserve(e.target);
-        }
-      }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    for (const el of targets) {
-      if (el.getBoundingClientRect().top > innerHeight * 0.92) {
-        el.classList.add("vv-reveal-init");
-        io.observe(el);
-      }
-    }
-  }
-
-  // Single 30 FPS Adaptive Crystal Snow Engine
+  // Ultra-Light 20 FPS Crystal Snow Engine (dpr=1, 0 shadowBlur, auto-paused when hidden)
   const cv = $("#vv-snow-crystal");
   if (cv && !reduceMotion && !saveData) {
-    const ctx = cv.getContext("2d");
-    let w = 0, h = 0, dpr = 1, flakes = [], sprites = [], spTh = "", raf = 0, run = false, lastTs = 0;
+    const ctx = cv.getContext("2d", { alpha: true });
+    let w = 0, h = 0, flakes = [], sprites = [], spTh = "", raf = 0, run = false, lastTs = 0;
     const mkSprites = (light) => {
-      const col = light ? "rgba(59,130,246,0.72)" : "rgba(235,244,255,0.92)";
-      const glow = light ? "rgba(96,165,250,0.32)" : "rgba(236,200,126,0.55)";
+      const col = light ? "rgba(59,130,246,0.68)" : "rgba(235,244,255,0.88)";
       const cr = (sz, det) => {
         const c = document.createElement("canvas"); c.width = c.height = sz;
         const g = c.getContext("2d"); g.translate(sz / 2, sz / 2);
-        g.strokeStyle = col; g.lineCap = "round"; g.lineWidth = Math.max(1.2, sz * 0.048);
-        g.shadowColor = glow; g.shadowBlur = sz * 0.14;
-        const R = sz * 0.36;
+        g.strokeStyle = col; g.lineCap = "round"; g.lineWidth = Math.max(1.2, sz * 0.055);
+        const R = sz * 0.38;
         for (let i = 0; i < 6; i++) {
           g.save(); g.rotate((Math.PI * 2 * i) / 6);
           g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R); g.stroke();
           if (det) {
-            for (const f of [0.46, 0.74]) {
-              const y = -R * f, b = R * (f < 0.6 ? 0.3 : 0.2);
-              g.beginPath(); g.moveTo(0, y); g.lineTo(-b, y - b * 0.75); g.stroke();
-              g.beginPath(); g.moveTo(0, y); g.lineTo(b, y - b * 0.75); g.stroke();
-            }
+            const y = -R * 0.56, b = R * 0.28;
+            g.beginPath(); g.moveTo(0, y); g.lineTo(-b, y - b * 0.72); g.stroke();
+            g.beginPath(); g.moveTo(0, y); g.lineTo(b, y - b * 0.72); g.stroke();
           }
           g.restore();
         }
@@ -796,29 +704,27 @@
       const orb = (sz) => {
         const c = document.createElement("canvas"); c.width = c.height = sz;
         const g = c.getContext("2d"), gr = g.createRadialGradient(sz / 2, sz / 2, 0, sz / 2, sz / 2, sz / 2);
-        gr.addColorStop(0, light ? "rgba(59,130,246,0.4)" : "rgba(249,228,183,0.9)");
-        gr.addColorStop(0.55, light ? "rgba(147,197,253,0.16)" : "rgba(195,226,255,0.32)");
+        gr.addColorStop(0, light ? "rgba(59,130,246,0.38)" : "rgba(249,228,183,0.82)");
         gr.addColorStop(1, "rgba(255,255,255,0)");
         g.fillStyle = gr; g.beginPath(); g.arc(sz / 2, sz / 2, sz / 2, 0, 6.283); g.fill();
         return c;
       };
-      return [cr(44, true), cr(32, false), orb(18)];
+      return [cr(30, true), cr(22, false), orb(14)];
     };
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, (lowEnd || innerWidth < 640) ? 1.25 : 1.5);
       w = innerWidth; h = innerHeight;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      const n = (innerWidth < 640 || lowEnd) ? 22 : 46;
+      cv.width = w; cv.height = h;
+      const n = (w < 640 || lowEnd) ? 12 : 20;
       if (flakes.length !== n) {
         flakes = Array.from({ length: n }, () => {
-          const k = Math.random() < 0.48 ? 0 : (Math.random() < 0.58 ? 1 : 2);
+          const k = Math.random() < 0.45 ? 0 : (Math.random() < 0.6 ? 1 : 2);
           return {
             x: Math.random() * w, y: Math.random() * h,
-            sz: k === 0 ? 12 + Math.random() * 14 : (k === 1 ? 9 + Math.random() * 9 : 4.5 + Math.random() * 5.5),
-            vy: k === 2 ? 0.8 + Math.random() * 1.15 : 0.65 + Math.random() * 1.05,
-            vx: (Math.random() - 0.5) * 0.5, ang: Math.random() * 6.283,
-            spin: (Math.random() - 0.5) * 0.022, sway: Math.random() * 6.283,
-            a: k === 2 ? 0.42 + Math.random() * 0.44 : 0.5 + Math.random() * 0.45, k,
+            sz: k === 0 ? 11 + Math.random() * 10 : (k === 1 ? 8 + Math.random() * 7 : 5 + Math.random() * 5),
+            vy: 0.9 + Math.random() * 1.1,
+            vx: (Math.random() - 0.5) * 0.45,
+            sway: Math.random() * 6.283,
+            a: 0.45 + Math.random() * 0.42, k,
           };
         });
       }
@@ -826,28 +732,25 @@
     const draw = (ts) => {
       if (!run) return;
       raf = requestAnimationFrame(draw);
-      if (ts - lastTs < 32) return;
+      if (ts - lastTs < 50) return;
       lastTs = ts;
       const th = document.documentElement.dataset.theme === "light" ? "light" : "dark";
       if (spTh !== th) { spTh = th; sprites = mkSprites(th === "light"); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const la = th === "light" ? 0.46 : 0.85;
+      const la = th === "light" ? 0.48 : 0.85;
       for (const f of flakes) {
-        f.sway += 0.022; f.y += f.vy; f.x += f.vx + Math.sin(f.sway) * 0.52; f.ang += f.spin;
-        if (f.y > h + 24) { f.y = -22; f.x = Math.random() * w; }
-        if (f.x > w + 24) f.x = -22; if (f.x < -24) f.x = w + 22;
+        f.sway += 0.032; f.y += f.vy; f.x += f.vx + Math.sin(f.sway) * 0.6;
+        if (f.y > h + 20) { f.y = -18; f.x = Math.random() * w; }
+        if (f.x > w + 20) f.x = -18; if (f.x < -20) f.x = w + 18;
         ctx.globalAlpha = f.a * la;
-        if (f.k === 2) ctx.setTransform(dpr, 0, 0, dpr, f.x * dpr, f.y * dpr);
-        else { const cs = Math.cos(f.ang) * dpr, sn = Math.sin(f.ang) * dpr; ctx.setTransform(cs, sn, -sn, cs, f.x * dpr, f.y * dpr); }
-        ctx.drawImage(sprites[f.k], -f.sz / 2, -f.sz / 2, f.sz, f.sz);
+        ctx.drawImage(sprites[f.k], (f.x - f.sz * 0.5) | 0, (f.y - f.sz * 0.5) | 0, f.sz, f.sz);
       }
       ctx.globalAlpha = 1;
     };
     const syncSnow = () => {
       const want = !document.hidden;
       if (want && !run) { resize(); lastTs = 0; run = true; raf = requestAnimationFrame(draw); }
-      else if (!want && run) { run = false; cancelAnimationFrame(raf); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+      else if (!want && run) { run = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, cv.width, cv.height); }
     };
     addEventListener("resize", () => run && resize(), { passive: true });
     document.addEventListener("visibilitychange", syncSnow);
