@@ -1,0 +1,16 @@
+# VexelVault (Vexel / Vault)
+
+> Official site for **VexelVault** (`Vexel Vault`): a fast, minimalist Telegram chat-manager bot (`@vexel_cm_bot`) and **VexelVault VPN** for Android, Windows, and iPhone (RU / UZ / EN).
+
+## Core Products
+
+- [VexelVault Main Site](https://vexelvault.onrender.com/): Overview of the `@vexel_cm_bot` Telegram chat manager (85+ slash-free commands, smooth MP4 profile/stats cards, `/music` MP3 downloader with ID3 tags, auto-video downloader for 11 social networks, anti-spam and pin-guard rules) and VexelVault VPN downloads.
+- [VexelVault VPN Portal](https://vexelvault.onrender.com/vpn/index.html): Fast VPN built on Hysteria 2 (QUIC) and VLESS + REALITY + Vision. Features Telegram-only login, 3-day free trial, selective traffic (`Весь трафик` / `Выборочно`), `.uz` local banking bypass (Payme, Click, Uzum), ad blocking, Day/Night theme, and low-RAM/battery optimization.
+- [Telegram Bot @vexel_cm_bot](https://t.me/vexel_cm_bot): Official bot for group moderation, music/video downloads, and VexelVault VPN login/trial activation.
+- [Android APK v3.6.0 (arm64)](https://vexel.194-87-52-49.sslip.io/vpn/downloads/VexelVault-VPN-Android-arm64.apk): Native Android 10+ client with per-app selective traffic picker and Day/Night theme.
+- [Windows EXE v3.4.0 (x64)](https://vexel.194-87-52-49.sslip.io/vpn/downloads/VexelVault-VPN-Windows-x64.exe): Native Windows 10/11 client with autostart, tray mode, Day/Night theme, and domain-based selective routing synced from portal.
+
+## Detailed Reference
+
+- [Full Documentation (llms-full.txt)](https://vexelvault.onrender.com/llms-full.txt): Pricing, FAQ, protocols, selective traffic details, and privacy summary.
+- [GitHub Repository](https://github.com/abduaizm120-star/vexelvault-site)
