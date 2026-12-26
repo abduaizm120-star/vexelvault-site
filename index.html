@@ -38,7 +38,7 @@
     } catch (e) {}
   </script>
   <style>@layer reset{html,body{margin:0;background:#060a12;color:#f4f7fc}html[data-theme="light"],html[data-theme="light"] body{background:#f5f7fb;color:#0f172a}}</style>
-  <link rel="stylesheet" href="styles.css?v=vv13" />
+  <link rel="stylesheet" href="styles.css?v=vv14" />
   <script id="vv-jsonld" type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Vexel Vault","alternateName":["VexelVault","Vexel","Vault","Vexel Vault VPN","VexelVault VPN","@vexel_cm_bot"],"url":"https://vexelvault.onrender.com/","logo":"https://vexelvault.onrender.com/apple-touch-icon.png","sameAs":["https://t.me/vexel_cm_bot","https://github.com/abduaizm120-star/vexelvault-site"]},{"@type":"WebSite","name":"Vexel Vault — VexelVault","alternateName":["Vexel Vault","VexelVault","Vexel","Vault"],"url":"https://vexelvault.onrender.com/","inLanguage":["ru","uz","en"]},{"@type":"SoftwareApplication","name":"Vexel Vault Chat Manager (@vexel_cm_bot)","alternateName":["VexelVault Bot","Vexel Bot","Vault Bot","vexel_cm_bot"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Telegram","url":"https://t.me/vexel_cm_bot","description":"Telegram чат-менеджер 2027: 85+ команд без слэша, MP4-карточки, /music в MP3, автовидео из 11 соцсетей, защита чата и автозакреп правил (RU/UZ/EN).","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"Vexel Vault VPN","alternateName":["VexelVault VPN","Vexel VPN","Vault VPN"],"applicationCategory":"SecurityApplication","operatingSystem":"Android 10+, Windows 10/11, iOS","url":"https://vexelvault.onrender.com/vpn/index.html","downloadUrl":"https://vexel.194-87-52-49.sslip.io/vpn/downloads/VexelVault-VPN-Android-arm64.apk","description":"Быстрый VPN на Hysteria 2 (QUIC) и VLESS Reality с выборочным трафиком, обходом .uz (Payme, Click, Uzum), темой День/Ночь и 3 днями бесплатно через Telegram.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"9.99","offerCount":"4"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое Vexel Vault (VexelVault)?","acceptedAnswer":{"@type":"Answer","text":"Vexel Vault (VexelVault) — единая экосистема: Telegram чат-менеджер @vexel_cm_bot (85+ команд, MP4-карточки, /music MP3, автовидео из 11 соцсетей) и быстрый Vexel Vault VPN для Android, Windows и iPhone."}},{"@type":"Question","name":"Где скачать официальный Vexel Vault VPN?","acceptedAnswer":{"@type":"Answer","text":"На официальном портале https://vexelvault.onrender.com/vpn/index.html доступны приложения Vexel Vault VPN для Android (APK), Windows (EXE) и iPhone (PWA + профиль) с 3 бесплатными днями через Telegram."}}]}]}
   </script>
@@ -190,6 +190,15 @@
           <source type="image/webp" srcset="hero-sm.webp?v=vv8 720w, hero.webp?v=vv8 1280w" sizes="(max-width: 760px) 92vw, 940px" />
           <img src="hero.jpg?v=vv8" alt="VexelVault Winter 2027 — новогодняя ёлка и стеклянный щит" class="hero-art" width="1280" height="720" fetchpriority="high" decoding="async" />
         </picture>
+        <div class="hero-fx" aria-hidden="true">
+          <span class="fx-spark s-gold" style="--x:27%;--y:15%;--d:0s"></span>
+          <span class="fx-spark s-ice" style="--x:23%;--y:40%;--d:-0.8s"></span>
+          <span class="fx-spark s-gold" style="--x:30%;--y:54%;--d:-1.6s"></span>
+          <span class="fx-spark s-ruby" style="--x:21%;--y:67%;--d:-2.2s"></span>
+          <span class="fx-spark s-gold" style="--x:32%;--y:74%;--d:-0.4s"></span>
+          <span class="fx-spark s-gold" style="--x:64%;--y:26%;--d:-1.1s"></span>
+          <span class="fx-spark s-ice" style="--x:72%;--y:56%;--d:-1.9s"></span>
+        </div>
       </figure>
     </section>
 
@@ -210,6 +219,7 @@
             <img src="vpn-hero.jpg?v=vv10" alt="" width="1280" height="720" loading="lazy" decoding="async" />
           </picture>
           <div class="vpn-banner-scrim" aria-hidden="true"></div>
+          <span class="vpn-orb-ring" aria-hidden="true"></span>
           <svg class="banner-mini-tree" viewBox="0 0 80 108" width="76" height="102" fill="none" aria-hidden="true">
             <path d="M40 16 L56 42 L48 42 L64 68 L54 68 L72 94 L8 94 L26 68 L16 68 L32 42 L24 42 Z" fill="rgba(22,82,64,0.88)" stroke="rgba(249,228,183,0.55)" stroke-width="1.2" stroke-linejoin="round"/>
             <rect x="36" y="94" width="8" height="10" rx="2" fill="#4e3722"/>
@@ -281,49 +291,53 @@
       </div>
 
       <div class="cards-gallery">
-        <figure class="card-shot surface">
+        <figure class="card-shot surface tilt-card" style="--ci:0">
           <div class="card-shot-head">
-            <span class="shot-tag" data-i18n="shot_me">КТО Я · ПРОФИЛЬ</span>
+            <span class="shot-tag"><i class="live-dot" aria-hidden="true"></i><span data-i18n="shot_me">КТО Я · ПРОФИЛЬ</span></span>
             <button type="button" class="copy-chip copy-inline lg-press" data-copy="кто я"><code>кто я</code></button>
           </div>
           <button type="button" class="card-img-btn" data-open-media="0" aria-label="Увеличить карточку кто я">
             <img src="card-me.webp?v=vv9" alt="Карточка кто я VexelVault" width="960" height="520" loading="lazy" decoding="async" />
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
         </figure>
 
-        <figure class="card-shot surface">
+        <figure class="card-shot surface tilt-card" style="--ci:1">
           <div class="card-shot-head">
-            <span class="shot-tag" data-i18n="shot_you">КТО ТЫ · OWNER</span>
+            <span class="shot-tag"><i class="live-dot" aria-hidden="true"></i><span data-i18n="shot_you">КТО ТЫ · OWNER</span></span>
             <button type="button" class="copy-chip copy-inline lg-press" data-copy="кто ты"><code>кто ты</code></button>
           </div>
           <button type="button" class="card-img-btn" data-open-media="1" aria-label="Увеличить карточку кто ты">
             <img src="card-you.webp?v=vv9" alt="Карточка кто ты VexelVault" width="960" height="520" loading="lazy" decoding="async" />
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
         </figure>
 
-        <figure class="card-shot surface">
+        <figure class="card-shot surface tilt-card" style="--ci:2">
           <div class="card-shot-head">
-            <span class="shot-tag" data-i18n="shot_stats">СТАТА · ЗАЩИТА 2×4</span>
+            <span class="shot-tag"><i class="live-dot" aria-hidden="true"></i><span data-i18n="shot_stats">СТАТА · ЗАЩИТА 2×4</span></span>
             <button type="button" class="copy-chip copy-inline lg-press" data-copy="стата"><code>стата</code></button>
           </div>
           <button type="button" class="card-img-btn" data-open-media="2" aria-label="Увеличить карточку стата">
             <img src="card-stats.webp?v=vv9" alt="Карточка стата VexelVault" width="960" height="480" loading="lazy" decoding="async" />
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
         </figure>
 
-        <figure class="card-shot surface">
+        <figure class="card-shot surface tilt-card" style="--ci:3">
           <div class="card-shot-head">
-            <span class="shot-tag" data-i18n="shot_top">ТОП АКТИВНОСТИ</span>
+            <span class="shot-tag"><i class="live-dot" aria-hidden="true"></i><span data-i18n="shot_top">ТОП АКТИВНОСТИ</span></span>
             <button type="button" class="copy-chip copy-inline lg-press" data-copy="топ"><code>топ</code></button>
           </div>
           <button type="button" class="card-img-btn" data-open-media="3" aria-label="Увеличить карточку топ">
             <img src="card-top.webp?v=vv9" alt="Карточка топ VexelVault" width="960" height="558" loading="lazy" decoding="async" />
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
         </figure>
       </div>
     </section>
 
-    <!-- FEATURES (Clean Editorial Grid — zero cluttered button spam) -->
+    <!-- FEATURES (Clean Editorial Grid — Live Animated Visual Previews) -->
     <section id="features" class="section container deferred">
       <div class="section-head">
         <span class="eyebrow" data-i18n="feat_eye">ВОЗМОЖНОСТИ</span>
@@ -332,9 +346,12 @@
       </div>
 
       <div class="feat-visuals">
-        <article class="feat-card surface">
-          <button type="button" class="feat-img-btn" data-open-media="4" aria-label="Auto-Media">
+        <article class="feat-card surface tilt-card" style="--ci:0">
+          <button type="button" class="feat-img-btn feat-fx-media" data-open-media="4" aria-label="Auto-Media">
             <img src="feat-media.webp?v=vv3" alt="Автозагрузчик видео из 11 соцсетей" width="800" height="450" loading="lazy" decoding="async" />
+            <span class="fx-play-ring r1" aria-hidden="true"></span>
+            <span class="fx-play-ring r2" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
           <div class="feat-body">
             <span class="bento-kicker">AUTO-MEDIA · 11</span>
@@ -343,9 +360,12 @@
           </div>
         </article>
 
-        <article class="feat-card surface">
-          <button type="button" class="feat-img-btn" data-open-media="5" aria-label="/music MP3">
+        <article class="feat-card surface tilt-card" style="--ci:1">
+          <button type="button" class="feat-img-btn feat-fx-music" data-open-media="5" aria-label="/music MP3">
             <img src="feat-music.webp?v=vv3" alt="/music MP3 Studio" width="800" height="450" loading="lazy" decoding="async" />
+            <span class="fx-vinyl-spin" aria-hidden="true"></span>
+            <span class="fx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
           <div class="feat-body">
             <span class="bento-kicker">MP3 STUDIO</span>
@@ -354,9 +374,14 @@
           </div>
         </article>
 
-        <article class="feat-card surface">
-          <button type="button" class="feat-img-btn" data-open-media="6" aria-label="Shield">
+        <article class="feat-card surface tilt-card" style="--ci:2">
+          <button type="button" class="feat-img-btn feat-fx-shield" data-open-media="6" aria-label="Shield">
             <img src="hero-sm.webp?v=vv8" alt="Защита чата и автозакреп" width="720" height="405" loading="lazy" decoding="async" />
+            <span class="fx-spark s-gold" style="--x:29%;--y:18%;--d:0s" aria-hidden="true"></span>
+            <span class="fx-spark s-ice" style="--x:25%;--y:52%;--d:-1s" aria-hidden="true"></span>
+            <span class="fx-spark s-ruby" style="--x:33%;--y:68%;--d:-1.8s" aria-hidden="true"></span>
+            <span class="fx-spark s-gold" style="--x:66%;--y:28%;--d:-0.6s" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
           </button>
           <div class="feat-body">
             <span class="bento-kicker">SHIELD · PIN GUARD</span>
@@ -549,6 +574,6 @@
   </dialog>
 
   <div id="toast" class="toast lg-glass" role="status" aria-live="polite"></div>
-  <script src="app.js?v=vv13" defer></script>
+  <script src="app.js?v=vv14" defer></script>
 </body>
 </html>

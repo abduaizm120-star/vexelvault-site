@@ -422,6 +422,30 @@
   addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
   syncScroll();
 
+  // Lightweight GPU 3D Hover Tilt for Cards (Desktop pointer only, 0 mobile cost)
+  if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".tilt-card").forEach((card) => {
+      let rafT = 0, rx = 0, ry = 0;
+      const applyTilt = () => {
+        rafT = 0;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      };
+      card.addEventListener("pointermove", (e) => {
+        if (document.documentElement.dataset.motion === "quiet") return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        rx = (-py * 5.2).toFixed(2);
+        ry = (px * 6.4).toFixed(2);
+        if (!rafT) rafT = requestAnimationFrame(applyTilt);
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        if (rafT) { cancelAnimationFrame(rafT); rafT = 0; }
+        card.style.transform = "";
+      });
+    });
+  }
+
   // Scroll-reveal fallback ONLY when native CSS view() timeline is unsupported
   if (!reduceMotion && !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") && "IntersectionObserver" in window) {
     const targets = $$(".vpn-showcase, .card-shot, .feat-card, .bento-card, .tasks-shell, .faq-item");
