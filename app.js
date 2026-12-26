@@ -236,7 +236,7 @@
     const t = th === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = t;
     const mc = $("#meta-theme-color");
-    if (mc) mc.content = t === "light" ? "#f5f7fb" : "#060a12";
+    if (mc) mc.content = t === "light" ? "#f5f7fb" : "#07152e";
     try { localStorage.setItem("color-scheme", t); } catch {}
   };
   applyTheme(document.documentElement.dataset.theme || "dark");
