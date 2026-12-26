@@ -484,17 +484,17 @@
       dpr = Math.min(devicePixelRatio || 1, (lowEnd || innerWidth < 640) ? 1.25 : 1.5);
       w = innerWidth; h = innerHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      const n = (innerWidth < 640 || lowEnd) ? 16 : 34;
+      const n = (innerWidth < 640 || lowEnd) ? 22 : 46;
       if (flakes.length !== n) {
         flakes = Array.from({ length: n }, () => {
-          const k = Math.random() < 0.44 ? 0 : (Math.random() < 0.55 ? 1 : 2);
+          const k = Math.random() < 0.48 ? 0 : (Math.random() < 0.58 ? 1 : 2);
           return {
             x: Math.random() * w, y: Math.random() * h,
-            sz: k === 0 ? 11 + Math.random() * 13 : (k === 1 ? 8 + Math.random() * 8 : 4 + Math.random() * 5),
-            vy: k === 2 ? 0.8 + Math.random() * 1.1 : 0.6 + Math.random() * 1.0,
+            sz: k === 0 ? 12 + Math.random() * 14 : (k === 1 ? 9 + Math.random() * 9 : 4.5 + Math.random() * 5.5),
+            vy: k === 2 ? 0.8 + Math.random() * 1.15 : 0.65 + Math.random() * 1.05,
             vx: (Math.random() - 0.5) * 0.5, ang: Math.random() * 6.283,
             spin: (Math.random() - 0.5) * 0.022, sway: Math.random() * 6.283,
-            a: k === 2 ? 0.36 + Math.random() * 0.4 : 0.42 + Math.random() * 0.46, k,
+            a: k === 2 ? 0.42 + Math.random() * 0.44 : 0.5 + Math.random() * 0.45, k,
           };
         });
       }
