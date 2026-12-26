@@ -93,7 +93,6 @@
     line-height: 1.54;
     overflow-x: clip;
     min-block-size: 100dvh;
-    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
 
   a, button, summary, label { touch-action: manipulation; }
@@ -351,7 +350,8 @@
   }
   .vpn-banner-body .eyebrow { color: #ecc87e; margin: 0; }
   .vpn-banner-body h2 { font-size: clamp(1.55rem, 3.2vw, 2.3rem); line-height: 1.08; letter-spacing: -0.035em; color: #f4f7fc; }
-  .vpn-banner-body .gold-grad {
+  .vpn-banner-body .gold-grad,
+  html[data-theme="light"] .vpn-banner-body .gold-grad {
     background: linear-gradient(120deg, #f9e4b7 0%, #8ed0ff 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
