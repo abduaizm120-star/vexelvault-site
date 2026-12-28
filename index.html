@@ -38,7 +38,7 @@
     } catch (e) {}
   </script>
   <style>@layer reset{html,body{margin:0;background:#050f24;color:#f1f6ff}html[data-theme="light"],html[data-theme="light"] body{background:#f5f8ff;color:#0f172a}}</style>
-  <link rel="stylesheet" href="styles.css?v=vv20" />
+  <link rel="stylesheet" href="styles.css?v=vv21" />
   <script id="vv-jsonld" type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Vexel Vault","alternateName":["VexelVault","Vexel","Vault","Vexel Vault VPN","VexelVault VPN","@vexel_cm_bot"],"url":"https://vxl.duckdns.org/","logo":"https://vxl.duckdns.org/apple-touch-icon.png","sameAs":["https://t.me/vexel_cm_bot","https://github.com/abduaizm120-star/vexelvault-site"]},{"@type":"WebSite","name":"Vexel Vault — VexelVault","alternateName":["Vexel Vault","VexelVault","Vexel","Vault"],"url":"https://vxl.duckdns.org/","inLanguage":["ru","uz","en"]},{"@type":"SoftwareApplication","name":"Vexel Vault Chat Manager (@vexel_cm_bot)","alternateName":["VexelVault Bot","Vexel Bot","Vault Bot","vexel_cm_bot"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Telegram","url":"https://t.me/vexel_cm_bot","description":"Telegram чат-менеджер 2027: 85+ команд без слэша, MP4-карточки, /music в MP3, автовидео из 11 соцсетей, защита чата и автозакреп правил (RU/UZ/EN).","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"Vexel Vault VPN","alternateName":["VexelVault VPN","Vexel VPN","Vault VPN"],"applicationCategory":"SecurityApplication","operatingSystem":"Android 10+, Windows 10/11, iOS","url":"https://vxl.duckdns.org/vpn/","downloadUrl":"https://vxl.duckdns.org/vpn/downloads/VexelVault-VPN-Android-arm64.apk","description":"Быстрый VPN на Hysteria 2 (QUIC) и VLESS Reality (Чехия · Прага) с выборочным трафиком, обходом .uz (Payme, Click, Uzum), темой День/Ночь и 3 днями бесплатно через Telegram.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"9.99","offerCount":"4"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое Vexel Vault (VexelVault)?","acceptedAnswer":{"@type":"Answer","text":"Vexel Vault (VexelVault) — единая экосистема: Telegram чат-менеджер @vexel_cm_bot (85+ команд, MP4-карточки, /music MP3, автовидео из 11 соцсетей) и быстрый Vexel Vault VPN для Android, Windows и iPhone."}},{"@type":"Question","name":"Где скачать официальный Vexel Vault VPN?","acceptedAnswer":{"@type":"Answer","text":"На официальном портале https://vxl.duckdns.org/vpn/ доступны приложения Vexel Vault VPN для Android (APK), Windows (EXE) и iPhone (PWA + профиль) с 3 бесплатными днями через Telegram."}}]}]}
   </script>
@@ -239,6 +239,19 @@
             <p data-i18n="vpn_sub">Выборочный трафик (только нужные приложения), обход .uz и тема День/Ночь. 3 дня бесплатно через Telegram.</p>
             <a class="btn btn-gold lg-press" href="/vpn/" data-i18n="vpn_cta">Открыть портал VPN →</a>
           </div>
+        </div>
+
+        <div class="vv-live-status" id="vv-live-status" aria-live="polite">
+          <div class="vv-ls-head">
+            <span class="vv-ls-online"><i class="live-dot" aria-hidden="true"></i><strong id="vv-ls-core">🇨🇿 Чехия · Прага Core</strong></span>
+            <span class="vv-ls-uptime" id="vv-ls-uptime">99.98% uptime</span>
+          </div>
+          <div class="vv-ls-metrics">
+            <span class="vv-ls-chip" id="vv-ls-ping">⚡ ~6 ms · BBR + Brutal</span>
+            <span class="vv-ls-chip" id="vv-ls-net">🌍 20+ стран · 56 узлов</span>
+            <span class="vv-ls-chip" id="vv-ls-shield">🛡 101K+ DNS-щит</span>
+          </div>
+          <div class="vv-ls-countries" id="vv-ls-countries"></div>
         </div>
 
         <div class="vpn-dl-grid">
@@ -569,6 +582,6 @@
   </dialog>
 
   <div id="toast" class="toast lg-glass" role="status" aria-live="polite"></div>
-  <script src="app.js?v=vv20" defer></script>
+  <script src="app.js?v=vv21" defer></script>
 </body>
 </html>

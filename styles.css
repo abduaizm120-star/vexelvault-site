@@ -468,6 +468,34 @@
   .vpn-banner-body p { color: rgba(205, 222, 248, 0.86); font-size: 0.94rem; margin-block-end: 4px; }
   .vpn-banner-body .btn-gold { background: linear-gradient(135deg, #7dd3fc, #38bdf8); color: #041024; }
 
+  /* Live Server Status Telemetry Strip */
+  .vv-live-status {
+    padding: 14px 18px; border-radius: 20px; background: var(--input-bg);
+    border: 1px solid var(--rim); display: grid; gap: 10px;
+  }
+  .vv-ls-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .vv-ls-online { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .vv-ls-uptime {
+    font-size: 0.72rem; font-weight: 800; color: var(--ok);
+    background: rgba(58, 217, 152, 0.14); border: 1px solid rgba(58, 217, 152, 0.28);
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em;
+  }
+  .vv-ls-metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vv-ls-chip {
+    font-size: 0.76rem; font-weight: 700; color: var(--text-soft);
+    background: var(--card); border: 1px solid var(--rim-soft);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .vv-ls-countries { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vv-ls-countries:empty { display: none; }
+  .vv-ls-country {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; font-weight: 650; color: var(--muted);
+    background: var(--btn-ghost); border: 1px solid var(--rim-soft);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .vv-ls-country b { color: var(--ok); font-weight: 750; }
+
   .vpn-dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .vpn-plat-card {
     padding: 18px; border-radius: 20px; background: var(--input-bg); border: 1px solid var(--rim-soft);

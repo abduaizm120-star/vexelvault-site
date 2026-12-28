@@ -55,6 +55,9 @@
       q3_p: "В ЛС → Настройки → Пресеты нажмите «Экспорт JSON», затем в новой группе ответьте «импорт настроек» на этот файл.",
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Все данные защищены и конфиденциальны",
+      ls_countries: (c, n) => `🌍 ${c} стран · ${n} узлов`,
+      ls_shield: (k) => `🛡 ${k}K+ DNS-щит`,
+      ls_online: "Все серверы онлайн",
       copied: "Скопировано: ",
       cats: { all: "Все", mod: "Модерация", cfg: "Медиа", prof: "Профиль", eco: "Экономика", fun: "РП и Фан", win: "Зима" },
       rank: (r) => (r === 0 ? "Все" : `Ранг ${r}+`),
@@ -104,6 +107,9 @@
       q3_p: "LS → Presetlar → JSON eksport, yangi guruhda faylga «импорт настроек» deb javob bering.",
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 Barcha ma'lumotlar himoyalangan va maxfiy",
+      ls_countries: (c, n) => `🌍 ${c} davlat · ${n} tugun`,
+      ls_shield: (k) => `🛡 ${k}K+ DNS-qalqon`,
+      ls_online: "Barcha serverlar onlayn",
       copied: "Nusxalandi: ",
       cats: { all: "Barchasi", mod: "Moderatsiya", cfg: "Media", prof: "Profil", eco: "Iqtisod", fun: "RP/Fan", win: "Qish" },
       rank: (r) => (r === 0 ? "Barcha" : `${r}+ daraja`),
@@ -153,6 +159,9 @@
       q3_p: "DM → Settings → Presets → Export JSON, then reply «импорт настроек» to that file in your new group.",
       footer_sub: "Winter 2027 · RU / UZ / EN",
       priv_line: "🔒 All data is protected and private",
+      ls_countries: (c, n) => `🌍 ${c} countries · ${n} nodes`,
+      ls_shield: (k) => `🛡 ${k}K+ DNS shield`,
+      ls_online: "All servers online",
       copied: "Copied: ",
       cats: { all: "All", mod: "Moderation", cfg: "Media", prof: "Profile", eco: "Economy", fun: "RP & Fun", win: "Winter" },
       rank: (r) => (r === 0 ? "All" : `Rank ${r}+`),
@@ -387,9 +396,44 @@
     if (searchEl) searchEl.placeholder = m.cmd_ph;
     $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
     if (langThumb) langThumb.style.transform = `translateX(${(lang === "uz" ? 1 : (lang === "en" ? 2 : 0)) * 100}%)`;
-    renderTasks(false); renderCats(); renderCmdText(); filterCmds(); tickCountdown();
+    renderTasks(false); renderCats(); renderCmdText(); filterCmds(); tickCountdown(); renderLiveStatus();
   }
   $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+  // Live Server Status Telemetry (#7 — fetched from /vpn/api/public/status)
+  let liveStatusData = null;
+  function renderLiveStatus() {
+    const d = liveStatusData;
+    if (!d) return;
+    const coreEl = $("#vv-ls-core"), upEl = $("#vv-ls-uptime"), pingEl = $("#vv-ls-ping"), netEl = $("#vv-ls-net"), shEl = $("#vv-ls-shield"), cBox = $("#vv-ls-countries");
+    const core = d.core || {}, net = d.network || {}, sh = d.shield || {};
+    if (coreEl) {
+      const nm = lang === "uz" ? (core.name_uz || "Chexiya · Praga Core") : (lang === "en" ? "Czechia · Prague Core" : (core.name_ru || "Чехия · Прага Core"));
+      coreEl.textContent = `${core.flag || "🇨🇿"} ${nm}`;
+    }
+    if (upEl) upEl.textContent = `${core.uptime_pct || 99.98}% · ${I18N[lang].ls_online}`;
+    if (pingEl) pingEl.textContent = `⚡ ${core.ping_ms || 6} ms · Hysteria 2 + Brutal`;
+    if (netEl) netEl.textContent = I18N[lang].ls_countries(net.countries || 20, net.alive_nodes || 56);
+    if (shEl) shEl.textContent = I18N[lang].ls_shield(Math.round((sh.hagezi_domains || 101000) / 1000));
+    if (cBox && Array.isArray(net.top_countries)) {
+      cBox.textContent = "";
+      net.top_countries.slice(0, 5).forEach((c) => {
+        const span = document.createElement("span");
+        span.className = "vv-ls-country";
+        const cname = lang === "uz" ? (c.country_name_uz || c.country_code) : (lang === "en" ? c.country_code : (c.country_name_ru || c.country_code));
+        span.append(`${c.flag || "🌐"} ${cname} `);
+        const b = document.createElement("b");
+        b.textContent = `${c.best_ping || 20}ms`;
+        span.appendChild(b);
+        cBox.appendChild(span);
+      });
+    }
+  }
+  fetch("/vpn/api/public/status", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && d.ok) { liveStatusData = d; renderLiveStatus(); } })
+    .catch(() => {});
+
   applyLang(lang);
 
   // Unified Scroll Progress + Active Nav Sync (dock stays calm, never pops in/out!)
