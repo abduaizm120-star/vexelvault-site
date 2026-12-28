@@ -10,62 +10,69 @@
 @layer theme {
   :root {
     color-scheme: dark;
-    --bg: #07152e;
-    --bg-2: #0e244c;
-    --card: rgba(16, 36, 73, 0.84);
-    --card-solid: #102449;
-    --card-hover: #163060;
-    --rim: rgba(142, 208, 255, 0.22);
-    --rim-soft: rgba(142, 208, 255, 0.14);
-    --rim-strong: rgba(236, 200, 126, 0.42);
-    --shadow: 0 18px 46px rgba(3, 10, 26, 0.48);
-    --gold: #ecc87e;
-    --gold-hi: #f9e4b7;
-    --gold-ink: #07152e;
-    --accent: #8ed0ff;
-    --accent-soft: rgba(142, 208, 255, 0.16);
+    --bg: #050f24;
+    --bg-2: #0a1b3d;
+    --card: rgba(13, 32, 71, 0.86);
+    --card-solid: #0d2047;
+    --card-hover: #132b5c;
+    --rim: rgba(96, 165, 250, 0.28);
+    --rim-soft: rgba(96, 165, 250, 0.16);
+    --rim-strong: rgba(56, 189, 248, 0.52);
+    --shadow: 0 18px 46px rgba(2, 8, 22, 0.56);
+    --gold: #38bdf8;
+    --gold-hi: #7dd3fc;
+    --gold-ink: #041024;
+    --accent: #93c5fd;
+    --accent-soft: rgba(56, 189, 248, 0.16);
     --ok: #3ad998;
-    --text: #f4f7fc;
+    --text: #f1f6ff;
     --text-soft: rgba(218, 232, 252, 0.92);
-    --muted: #93aed4;
-    --input-bg: #0a1a38;
-    --btn-ghost: rgba(142, 208, 255, 0.08);
-    --btn-ghost-hov: rgba(142, 208, 255, 0.16);
-    --orb-a: rgba(56, 139, 253, 0.30);
-    --orb-b: rgba(142, 208, 255, 0.16);
-    --wire: rgba(236, 200, 126, 0.26);
+    --muted: #8da8d6;
+    --input-bg: #081633;
+    --btn-ghost: rgba(96, 165, 250, 0.10);
+    --btn-ghost-hov: rgba(96, 165, 250, 0.20);
+    --orb-a: rgba(37, 99, 235, 0.34);
+    --orb-b: rgba(56, 189, 248, 0.18);
+    --wire: rgba(96, 165, 250, 0.30);
     --radius-lg: 26px;
     --radius-md: 20px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    accent-color: var(--gold);
+    scrollbar-color: rgba(96, 165, 250, 0.42) #061229;
   }
 
   html[data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f7fb;
-    --bg-2: #ebf0f8;
-    --card: rgba(255, 255, 255, 0.88);
+    --bg: #f5f8ff;
+    --bg-2: #e9f0fd;
+    --card: rgba(255, 255, 255, 0.90);
     --card-solid: #ffffff;
     --card-hover: #ffffff;
-    --rim: rgba(15, 23, 42, 0.09);
-    --rim-soft: rgba(15, 23, 42, 0.07);
-    --rim-strong: rgba(29, 78, 216, 0.26);
+    --rim: rgba(15, 23, 42, 0.11);
+    --rim-soft: rgba(15, 23, 42, 0.08);
+    --rim-strong: rgba(29, 78, 216, 0.32);
     --shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
     --gold: #1d4ed8;
-    --gold-hi: #2563eb;
+    --gold-hi: #3b82f6;
     --gold-ink: #ffffff;
     --accent: #1d4ed8;
-    --accent-soft: rgba(29, 78, 216, 0.09);
+    --accent-soft: rgba(29, 78, 216, 0.10);
     --ok: #059669;
     --text: #0f172a;
     --text-soft: #334155;
-    --muted: #64748b;
-    --input-bg: rgba(241, 245, 249, 0.94);
+    --muted: #556680;
+    --input-bg: rgba(239, 245, 255, 0.96);
     --btn-ghost: rgba(15, 23, 42, 0.05);
     --btn-ghost-hov: rgba(15, 23, 42, 0.09);
-    --orb-a: rgba(96, 165, 250, 0.22);
-    --orb-b: rgba(236, 200, 126, 0.16);
-    --wire: rgba(15, 23, 42, 0.14);
+    --orb-a: rgba(59, 130, 246, 0.22);
+    --orb-b: rgba(56, 189, 248, 0.16);
+    --wire: rgba(29, 78, 216, 0.18);
+    scrollbar-color: rgba(29, 78, 216, 0.36) #e9f0fd;
+  }
+
+  @media (forced-colors: active) {
+    .btn, .surface, .lg-glass, .vpn-plat-card { border: 1px solid ButtonText; }
   }
 
   @supports (transition-timing-function: linear(0, 1)) {
@@ -346,8 +353,8 @@
   .hero { padding-block: 44px 28px; text-align: center; }
   .hero-emblem-wrap { display: flex; justify-content: center; margin-block-end: 14px; }
   .hero-emblem {
-    inline-size: 86px; block-size: 86px; border-radius: 24px; overflow: hidden;
-    border: 1px solid var(--rim-strong); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    inline-size: 124px; block-size: 124px; border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--rim-strong); box-shadow: 0 18px 46px rgba(3, 14, 42, 0.56), 0 0 28px rgba(56, 189, 248, 0.22);
     transition: transform 0.3s var(--spring);
   }
   .hero-emblem:hover { transform: scale(1.05); }
@@ -407,7 +414,7 @@
   .vpn-orb-ring {
     position: absolute; right: 9%; top: 50%; z-index: 1; pointer-events: none;
     inline-size: 230px; block-size: 230px; margin-top: -115px; border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0%, rgba(249, 228, 183, 0.42) 18%, transparent 36%, rgba(142, 208, 255, 0.36) 66%, transparent 86%);
+    background: conic-gradient(from 0deg, transparent 0%, rgba(125, 211, 252, 0.48) 18%, transparent 36%, rgba(56, 189, 248, 0.42) 66%, transparent 86%);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
     opacity: 0.72;
@@ -437,15 +444,15 @@
     position: relative; z-index: 2; max-inline-size: 480px; display: grid; gap: 10px; justify-items: start;
     color: #f4f7fc;
   }
-  .vpn-banner-body .eyebrow { color: #ecc87e; margin: 0; }
-  .vpn-banner-body h2 { font-size: clamp(1.55rem, 3.2vw, 2.3rem); line-height: 1.08; letter-spacing: -0.035em; color: #f4f7fc; }
+  .vpn-banner-body .eyebrow { color: #7dd3fc; margin: 0; }
+  .vpn-banner-body h2 { font-size: clamp(1.55rem, 3.2vw, 2.3rem); line-height: 1.08; letter-spacing: -0.035em; color: #f1f6ff; }
   .vpn-banner-body .gold-grad,
   html[data-theme="light"] .vpn-banner-body .gold-grad {
-    background: linear-gradient(120deg, #f9e4b7 0%, #8ed0ff 100%);
+    background: linear-gradient(120deg, #e0f2fe 0%, #38bdf8 55%, #60a5fa 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .vpn-banner-body p { color: rgba(205, 217, 238, 0.84); font-size: 0.94rem; margin-block-end: 4px; }
-  .vpn-banner-body .btn-gold { background: linear-gradient(135deg, #f9e4b7, #ecc87e); color: #09101d; }
+  .vpn-banner-body p { color: rgba(205, 222, 248, 0.86); font-size: 0.94rem; margin-block-end: 4px; }
+  .vpn-banner-body .btn-gold { background: linear-gradient(135deg, #7dd3fc, #38bdf8); color: #041024; }
 
   .vpn-dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .vpn-plat-card {
@@ -459,8 +466,8 @@
   .plat-ico { inline-size: 40px; block-size: 40px; border-radius: 13px; display: grid; place-items: center; flex: none; }
   .ico-and { color: var(--ok); background: rgba(58, 217, 152, 0.13); }
   .ico-win { color: var(--accent); background: var(--accent-soft); }
-  .ico-ios { color: #ecc87e; background: rgba(236, 200, 126, 0.16); }
-  html[data-theme="light"] .ico-ios { color: #b45309; background: rgba(217, 119, 6, 0.12); }
+  .ico-ios { color: #7dd3fc; background: rgba(56, 189, 248, 0.16); }
+  html[data-theme="light"] .ico-ios { color: #1d4ed8; background: rgba(29, 78, 216, 0.12); }
 
   /* Cards Showcase */
   .cards-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

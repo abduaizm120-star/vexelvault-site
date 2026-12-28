@@ -191,7 +191,7 @@
     { src: "card-top.webp?v=vv9", cmd: "топ", tagKey: "shot_top" },
     { src: "feat-media.webp?v=vv3", cmd: "скачать ", tagKey: "shot_media" },
     { src: "feat-music.webp?v=vv3", cmd: "/music macan", tagKey: "shot_music" },
-    { src: "hero.webp?v=vv8", cmd: "закрепить правила", tagKey: "shot_shield" },
+    { src: "hero.webp?v=vv11", cmd: "закрепить правила", tagKey: "shot_shield" },
   ];
 
   const $ = (sel, r = document) => r.querySelector(sel);

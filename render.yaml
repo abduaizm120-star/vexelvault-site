@@ -24,7 +24,7 @@ services:
         value: max-age=31536000; includeSubDomains
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vexel.194-87-52-49.sslip.io https://vexelvault.onrender.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vxl.duckdns.org https://vexelvault.onrender.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
       - path: /
         name: Cache-Control
         value: no-cache
@@ -59,21 +59,24 @@ services:
       # Direct APK/EXE downloads to VPS so large binaries don't consume Render bandwidth
       - type: redirect
         source: /vpn/downloads/*
-        destination: https://vexel.194-87-52-49.sslip.io/vpn/downloads/*
+        destination: https://vxl.duckdns.org/vpn/downloads/*
       # Proxy VPN portal UI, API, subscriptions, and admin console seamlessly on same origin
       - type: rewrite
         source: /vpn
-        destination: https://vexel.194-87-52-49.sslip.io/vpn/
+        destination: https://vxl.duckdns.org/vpn/
       - type: rewrite
         source: /vpn/
-        destination: https://vexel.194-87-52-49.sslip.io/vpn/
+        destination: https://vxl.duckdns.org/vpn/
       - type: rewrite
         source: /vpn/*
-        destination: https://vexel.194-87-52-49.sslip.io/vpn/*
+        destination: https://vxl.duckdns.org/vpn/*
+      - type: rewrite
+        source: /adm
+        destination: https://vxl.duckdns.org/vpn/admin/
       # Proxy main bot admin console
       - type: rewrite
         source: /admin/*
-        destination: https://vexel.194-87-52-49.sslip.io/admin/*
+        destination: https://vxl.duckdns.org/admin/*
       - type: rewrite
         source: /api/admin/*
-        destination: https://vexel.194-87-52-49.sslip.io/api/admin/*
+        destination: https://vxl.duckdns.org/api/admin/*
