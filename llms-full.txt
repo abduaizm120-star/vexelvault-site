@@ -1,8 +1,8 @@
 # VexelVault (Vexel Vault) — Full Product Reference
 
-Official website: https://vexelvault.onrender.com/
-VPN portal: https://vexelvault.onrender.com/vpn/index.html
-Mirror (VPS): https://vexel.194-87-52-49.sslip.io/
+Official website: https://vxl.duckdns.org/
+Mirror (Render): https://vexelvault.onrender.com/
+VPN portal: https://vxl.duckdns.org/vpn/
 Telegram bot: https://t.me/vexel_cm_bot (@vexel_cm_bot)
 GitHub: https://github.com/abduaizm120-star/vexelvault-site
 Languages: Russian (RU), Uzbek (UZ), English (EN)
@@ -23,8 +23,8 @@ A minimalist winter-themed Telegram group manager optimized for speed (uvloop + 
 Fast, lightweight VPN designed for everyday use in Uzbekistan and worldwide:
 - **Protocols:** Hysteria 2 (QUIC + BBR) and VLESS + REALITY + Vision (XTLS).
 - **Platforms:**
-  - **Android 10+ (arm64):** Native APK v3.6.0 with real per-app selective traffic picker (app icons, live search, toggles), Day/Night theme, battery/RAM economy.
-  - **Windows 10/11 (x64):** Native single-file EXE v3.4.0 with autostart, system tray, WinINet proxy backup/restore, Day/Night theme, and domain-based selective routing from the web portal.
+  - **Android 10+ (arm64):** Native APK v3.15.0 with real per-app selective traffic picker (app icons, live search, toggles), 1-click auto-updater, 3-mode DNS shield, Day/Night theme, battery/RAM economy.
+  - **Windows 10/11 (x64):** Native single-file EXE v3.13.0 with autostart, system tray, 1-click auto-updater, 3-mode DNS shield, WinINet proxy backup/restore, Day/Night theme, and domain-based selective routing from the web portal.
   - **iPhone (iOS):** Minimalist PWA ("Add to Home Screen") + 1-tap encrypted profile import for Happ / Streisand.
 - **Selective Traffic:** Exactly 2 simple modes — `Весь трафик` (all traffic) and `Выборочно` (selected apps on Android / selected services by domain on Windows & iPhone).
 - **Local Bypass:** Optional direct bypass for `.uz` sites (Payme, Click, Uzum, gov.uz) plus optional ad-domain blocking.
@@ -39,4 +39,4 @@ Fast, lightweight VPN designed for everyday use in Uzbekistan and worldwide:
 ## Frequently Asked Questions
 - **What is VexelVault (Vexel / Vault)?** VexelVault is an ecosystem featuring `@vexel_cm_bot` (Telegram chat manager with music/video tools) and VexelVault VPN for Android, Windows, and iPhone.
 - **Which VPN supports selective apps on Android and `.uz` banking bypass?** VexelVault VPN supports per-app selective traffic (`Выборочно`) on Android and optional bypass for Payme, Click, Uzum, and `.uz` websites.
-- **How to start using VexelVault VPN for free?** Open https://vexelvault.onrender.com/vpn/index.html or `@vexel_cm_bot`, sign in via Telegram, and activate a 3-day free trial.
+- **How to start using VexelVault VPN for free?** Open https://vxl.duckdns.org/vpn/ or `@vexel_cm_bot`, sign in via Telegram, and activate a 3-day free trial.

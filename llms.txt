@@ -4,11 +4,11 @@
 
 ## Core Products
 
-- [Vexel Vault Official Website](https://vexelvault.onrender.com/): Main portal for `@vexel_cm_bot` Telegram chat manager (85+ slash-free commands, smooth MP4 profile/stats cards, `/music` MP3 downloader with ID3 tags, auto-video downloader for 11 social networks, anti-spam and pin-guard rules) and Vexel Vault VPN downloads.
-- [Vexel Vault VPN Portal](https://vexelvault.onrender.com/vpn/index.html): Fast VPN built on Hysteria 2 (QUIC) and VLESS + REALITY + Vision. Features Telegram-only login, 3-day free trial, selective traffic (`Весь трафик` / `Выборочно`), `.uz` local banking bypass (Payme, Click, Uzum), ad blocking, Day/Night theme, and low-RAM/battery optimization.
-- [Telegram Bot @vexel_cm_bot](https://t.me/vexel_cm_bot): Official bot for group moderation, music/video downloads, and Vexel Vault VPN login/trial activation.
-- [Android APK v3.7.2 (arm64)](https://vexel.194-87-52-49.sslip.io/vpn/downloads/VexelVault-VPN-Android-arm64.apk): Native Android 10+ client with per-app selective traffic picker, Day/Night theme, and Winter 2027 UI.
-- [Windows EXE v3.5.2 (x64)](https://vexel.194-87-52-49.sslip.io/vpn/downloads/VexelVault-VPN-Windows-x64.exe): Native Windows 10/11 client with autostart, tray mode, Day/Night theme, and domain-based selective routing synced from portal.
+- [Vexel Vault Official Website](https://vxl.duckdns.org/): Main portal for `@vexel_cm_bot` Telegram chat manager (85+ slash-free commands, smooth MP4 profile/stats cards, `/music` MP3 downloader with ID3 tags, auto-video downloader for 11 social networks, anti-spam and pin-guard rules) and Vexel Vault VPN downloads.
+- [Vexel Vault VPN Portal](https://vxl.duckdns.org/vpn/): Fast VPN built on Hysteria 2 (QUIC) and VLESS + REALITY + Vision (Czechia · Prague Core). Features Telegram-only login, Telegram Mini App, instant Telegram Stars payments, 3-day free trial, selective traffic (`Весь трафик` / `Выборочно`), `.uz` local banking bypass (Payme, Click, Uzum), 3-mode HaGeZi 101K+ DNS shield, Day/Night theme, and 1-click auto-updates.
+- [Telegram Bot @vexel_cm_bot](https://t.me/vexel_cm_bot): Official bot for group moderation, music/video downloads, Mini App, and Vexel Vault VPN login/trial/Stars activation.
+- [Android APK v3.15.0 (arm64)](https://vxl.duckdns.org/vpn/downloads/VexelVault-VPN-Android-arm64.apk): Native Android 10+ client with per-app selective traffic picker, 1-click auto-updater, 3-mode DNS shield, and dark-navy sapphire UI.
+- [Windows EXE v3.13.0 (x64)](https://vxl.duckdns.org/vpn/downloads/VexelVault-VPN-Windows-x64.exe): Native Windows 10/11 client with autostart, tray mode, 1-click auto-updater, 3-mode DNS shield, and domain-based selective routing synced from portal.
 
 ## Detailed Reference
 

@@ -20,8 +20,8 @@
       vpn_h2: "Быстрый VPN", vpn_h2_b: "без лишнего",
       vpn_sub: "Выборочный трафик (только нужные приложения), обход .uz и тема День/Ночь. 3 дня бесплатно через Telegram.",
       vpn_cta: "Открыть портал VPN →",
-      vpn_and_d: "Android 10+ · выбор приложений", vpn_and_b: "Скачать APK",
-      vpn_win_d: "Windows 10/11 · правила по доменам", vpn_win_b: "Скачать EXE",
+      vpn_and_d: "Android 10+ · автообновление · выбор приложений", vpn_and_b: "Скачать APK",
+      vpn_win_d: "Windows 10/11 · автообновление · правила по доменам", vpn_win_b: "Скачать EXE", vpn_win_cmd: "или установщик (.cmd)",
       vpn_ios_d: "Safari PWA + профиль в 1 клик", vpn_ios_b: "Установить →",
       cards_eye: "TELEGRAM-БОТ", cards_h2: "Карточки «кто я», «стата» и «топ»",
       cards_desc: "Реальные рендеры из @vexel_cm_bot. Нажмите на карточку для увеличения.",
@@ -59,6 +59,7 @@
       ls_shield: (k) => `🛡 ${k}K+ DNS-щит`,
       ls_online: "Все серверы онлайн",
       copied: "Скопировано: ",
+      copied_btn: "✓ Скопировано",
       cats: { all: "Все", mod: "Модерация", cfg: "Медиа", prof: "Профиль", eco: "Экономика", fun: "РП и Фан", win: "Зима" },
       rank: (r) => (r === 0 ? "Все" : `Ранг ${r}+`),
     },
@@ -72,8 +73,8 @@
       vpn_h2: "Tezkor VPN", vpn_h2_b: "ortiqchasiz",
       vpn_sub: "Tanlangan trafik (faqat kerakli ilovalar), .uz saytlarni chetlab o'tish va Kunduz/Tun mavzusi. Telegram orqali 3 kun bepul.",
       vpn_cta: "VPN portalini ochish →",
-      vpn_and_d: "Android 10+ · ilova tanlash", vpn_and_b: "APK yuklash",
-      vpn_win_d: "Windows 10/11 · domen qoidalari", vpn_win_b: "EXE yuklash",
+      vpn_and_d: "Android 10+ · avtoyangilanish · ilova tanlash", vpn_and_b: "APK yuklash",
+      vpn_win_d: "Windows 10/11 · avtoyangilanish · domen qoidalari", vpn_win_b: "EXE yuklash", vpn_win_cmd: "yoki o'rnatuvchi (.cmd)",
       vpn_ios_d: "Safari PWA + 1 bosishda profil", vpn_ios_b: "O'rnatish →",
       cards_eye: "TELEGRAM BOT", cards_h2: "«Kim man», «statistika» va «top» kartalari",
       cards_desc: "@vexel_cm_bot dan haqiqiy namunalar. Kattalashtirish uchun bosing.",
@@ -111,6 +112,7 @@
       ls_shield: (k) => `🛡 ${k}K+ DNS-qalqon`,
       ls_online: "Barcha serverlar onlayn",
       copied: "Nusxalandi: ",
+      copied_btn: "✓ Nusxalandi",
       cats: { all: "Barchasi", mod: "Moderatsiya", cfg: "Media", prof: "Profil", eco: "Iqtisod", fun: "RP/Fan", win: "Qish" },
       rank: (r) => (r === 0 ? "Barcha" : `${r}+ daraja`),
     },
@@ -124,8 +126,8 @@
       vpn_h2: "Fast VPN", vpn_h2_b: "zero clutter",
       vpn_sub: "Selective traffic (only chosen apps), .uz local bypass & Day/Night theme. 3 days free via Telegram.",
       vpn_cta: "Open VPN Portal →",
-      vpn_and_d: "Android 10+ · per-app selection", vpn_and_b: "Download APK",
-      vpn_win_d: "Windows 10/11 · domain rules", vpn_win_b: "Download EXE",
+      vpn_and_d: "Android 10+ · auto-update · per-app selection", vpn_and_b: "Download APK",
+      vpn_win_d: "Windows 10/11 · auto-update · domain rules", vpn_win_b: "Download EXE", vpn_win_cmd: "or installer (.cmd)",
       vpn_ios_d: "Safari PWA + 1-tap profile", vpn_ios_b: "Install →",
       cards_eye: "TELEGRAM BOT", cards_h2: "Profile, stats & leaderboard cards",
       cards_desc: "Real renders from @vexel_cm_bot. Tap any card to preview.",
@@ -163,6 +165,7 @@
       ls_shield: (k) => `🛡 ${k}K+ DNS shield`,
       ls_online: "All servers online",
       copied: "Copied: ",
+      copied_btn: "✓ Copied",
       cats: { all: "All", mod: "Moderation", cfg: "Media", prof: "Profile", eco: "Economy", fun: "RP & Fun", win: "Winter" },
       rank: (r) => (r === 0 ? "All" : `Rank ${r}+`),
     },
@@ -194,12 +197,12 @@
   ];
 
   const MEDIA = [
-    { src: "card-me.webp?v=vv9", cmd: "кто я", tagKey: "shot_me" },
-    { src: "card-you.webp?v=vv9", cmd: "кто ты", tagKey: "shot_you" },
-    { src: "card-stats.webp?v=vv9", cmd: "стата", tagKey: "shot_stats" },
-    { src: "card-top.webp?v=vv9", cmd: "топ", tagKey: "shot_top" },
-    { src: "feat-media.webp?v=vv3", cmd: "скачать ", tagKey: "shot_media" },
-    { src: "feat-music.webp?v=vv3", cmd: "/music macan", tagKey: "shot_music" },
+    { src: "card-me.webp?v=vv12", cmd: "кто я", tagKey: "shot_me" },
+    { src: "card-you.webp?v=vv12", cmd: "кто ты", tagKey: "shot_you" },
+    { src: "card-stats.webp?v=vv12", cmd: "стата", tagKey: "shot_stats" },
+    { src: "card-top.webp?v=vv12", cmd: "топ", tagKey: "shot_top" },
+    { src: "feat-media.webp?v=vv12", cmd: "скачать ", tagKey: "shot_media" },
+    { src: "feat-music.webp?v=vv12", cmd: "/music macan", tagKey: "shot_music" },
     { src: "hero.webp?v=vv11", cmd: "закрепить правила", tagKey: "shot_shield" },
   ];
 
@@ -235,7 +238,17 @@
       const ta = document.createElement("textarea"); ta.value = clean; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); } catch {} ta.remove();
     }
-    if (el) { el.classList.add("is-copied"); setTimeout(() => el.classList.remove("is-copied"), 900); }
+    if (el) {
+      el.classList.add("is-copied");
+      if (el.id === "dlg-copy") {
+        const sp = el.querySelector("span") || el;
+        const orig = I18N[lang].dlg_copy_btn;
+        sp.textContent = I18N[lang].copied_btn;
+        clearTimeout(el._cpT);
+        el._cpT = setTimeout(() => { sp.textContent = orig; }, 1100);
+      }
+      setTimeout(() => el.classList.remove("is-copied"), 900);
+    }
     sfx.play("ok");
     notify(I18N[lang].copied + clean);
   }
@@ -245,7 +258,7 @@
     const t = th === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = t;
     const mc = $("#meta-theme-color");
-    if (mc) mc.content = t === "light" ? "#f5f7fb" : "#07152e";
+    if (mc) mc.content = t === "light" ? "#f5f8ff" : "#050f24";
     try { localStorage.setItem("color-scheme", t); } catch {}
   };
   applyTheme(document.documentElement.dataset.theme || "dark");
@@ -267,12 +280,13 @@
     const saved = JSON.parse(localStorage.getItem("vv_setup_tasks") || "null");
     if (Array.isArray(saved) && saved.length === 3) tasks = saved.map(Boolean);
   } catch {}
-  const ring = $("#tasks-ring"), ringLbl = $("#tasks-ring-label"), bar = $("#tasks-bar"), stEl = $("#tasks-status");
+  const ring = $("#tasks-ring"), ringArc = $("#tasks-ring-arc"), ringLbl = $("#tasks-ring-label"), bar = $("#tasks-bar"), stEl = $("#tasks-status");
   const cbs = $$(".task-cb"), rows = $$("[data-task-row]");
   function renderTasks(announce = false) {
     const done = tasks.filter(Boolean).length;
     const pct = Math.round((done / 3) * 100);
-    if (ring) { ring.value = pct; ring.style.setProperty("--value", String(pct)); ring.setAttribute("aria-valuetext", `${done} / 3`); }
+    if (ring) { ring.setAttribute("aria-valuenow", String(pct)); ring.setAttribute("aria-valuetext", `${done} / 3`); }
+    if (ringArc) ringArc.style.setProperty("--value", String(pct));
     if (ringLbl) ringLbl.textContent = `${done}/3`;
     if (bar) bar.value = done;
     if (stEl) {
