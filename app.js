@@ -420,17 +420,52 @@
   addEventListener("resize", () => requestAnimationFrame(syncScroll), { passive: true });
   syncScroll();
 
-  // Reliable Zero-Lag Web Audio Click Engine (Chrome, Safari, iOS, Android)
+  // Gemini AI Studio Sapphire Crystal AudioBuffer Sound Engine (Zero-Lag, Silky Mastered WAVs)
   let soundOn = (() => { try { return localStorage.getItem("vv_sound") !== "off"; } catch { return true; } })();
   const sfx = (() => {
-    let ctx = null, unlocked = false, lastTs = 0;
+    let ctx = null, master = null, unlocked = false, loading = false, lastTs = 0;
+    const bufs = Object.create(null);
+    const FILES = {
+      tap: "sfx/vv_tap.wav?v=vv2",
+      toggle: "sfx/vv_toggle.wav?v=vv2",
+      primary: "sfx/vv_primary.wav?v=vv2",
+      ok: "sfx/vv_connect.wav?v=vv2",
+      disconnect: "sfx/vv_disconnect.wav?v=vv2",
+      err: "sfx/vv_error.wav?v=vv2",
+    };
+
     const getCtx = () => {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      if (!ctx) ctx = new AC();
+      if (!ctx) {
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -12; comp.knee.value = 18; comp.ratio.value = 4;
+        comp.attack.value = 0.003; comp.release.value = 0.12;
+        master = ctx.createGain();
+        master.gain.value = 0.72;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+      }
       return ctx;
     };
+
+    const preload = () => {
+      if (loading) return;
+      const c = getCtx();
+      if (!c) return;
+      loading = true;
+      Object.entries(FILES).forEach(([k, url]) => {
+        fetch(url, { cache: "force-cache" })
+          .then((r) => (r.ok ? r.arrayBuffer() : null))
+          .then((ab) => (ab ? c.decodeAudioData(ab.slice(0)) : null))
+          .then((decoded) => { if (decoded) bufs[k] = decoded; })
+          .catch(() => {});
+      });
+    };
+
     const unlock = () => {
+      preload();
       if (unlocked && ctx && ctx.state === "running") return;
       const c = getCtx();
       if (!c) return;
@@ -444,41 +479,43 @@
     };
     ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, unlock, { passive: true, capture: true }));
 
-    const tone = (c, f0, f1, dur, vol, delay = 0, type = "sine") => {
-      const t0 = c.currentTime + delay;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(f0, t0);
-      if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(vol, t0 + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.01);
+    // Ultra-soft filtered sine fallback only during first ~40ms before WAV buffers decode
+    const softFallback = (c, kind) => {
+      const t0 = c.currentTime;
+      const notes = kind === "primary" ? [[587.33, 0, 0.11], [880, 0.032, 0.13]]
+        : kind === "ok" ? [[523.25, 0, 0.14], [659.25, 0.055, 0.16], [783.99, 0.11, 0.19]]
+        : kind === "toggle" ? [[523.25, 0, 0.04], [659.25, 0.025, 0.05]]
+        : [[440, 0, 0.042]];
+      for (const [f, d, dur] of notes) {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, t0 + d);
+        g.gain.setValueAtTime(0.0001, t0 + d);
+        g.gain.linearRampToValueAtTime(0.14, t0 + d + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + dur);
+        o.connect(g); g.connect(master || c.destination);
+        o.start(t0 + d); o.stop(t0 + d + dur + 0.01);
+      }
     };
 
     const fire = (c, kind) => {
-      if (kind === "primary") {
-        tone(c, 587.3, 880, 0.085, 0.24, 0, "triangle");
-        tone(c, 1174.7, 1318.5, 0.07, 0.12, 0.015, "sine");
-      } else if (kind === "toggle") {
-        tone(c, 980, 620, 0.036, 0.2, 0, "triangle");
-      } else if (kind === "ok") {
-        tone(c, 587.3, 587.3, 0.08, 0.2, 0, "sine");
-        tone(c, 880, 1046.5, 0.12, 0.22, 0.06, "sine");
-      } else {
-        tone(c, 680, 420, 0.048, 0.22, 0, "triangle");
+      const key = FILES[kind] ? kind : "tap";
+      const buf = bufs[key];
+      if (!buf) { preload(); softFallback(c, key); return; }
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      // Subtle organic pitch micro-variation so rapid clicks feel silky & alive
+      if (key === "tap" || key === "toggle") {
+        src.playbackRate.value = 0.985 + Math.random() * 0.03;
       }
+      src.connect(master || c.destination);
+      src.start(0);
     };
 
     return {
       play(kind = "tap", force = false) {
         if (!soundOn && !force) return;
         const now = performance.now();
-        if (now - lastTs < 32) return;
+        if (now - lastTs < 30) return;
         lastTs = now;
         const c = getCtx();
         if (!c) return;
@@ -491,6 +528,31 @@
         } catch {}
       },
     };
+  })();
+
+  // Silky Scroll-Reveal Fallback (when native CSS view() timeline unsupported) + Desktop Pointer Specular Glow
+  (() => {
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!rm && !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("vv-io-reveal");
+      const items = $$(".surface, .vpn-plat-card, .vpn-visual-banner, .faq-item");
+      items.forEach((el) => el.classList.add("vv-anim-item"));
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+        }
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      items.forEach((el) => io.observe(el));
+    }
+    if (!rm && matchMedia("(hover: hover)").matches) {
+      document.addEventListener("pointermove", (e) => {
+        const card = e.target.closest?.(".surface, .vpn-plat-card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - r.left) / Math.max(1, r.width) * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${((e.clientY - r.top) / Math.max(1, r.height) * 100).toFixed(1)}%`);
+      }, { passive: true });
+    }
   })();
 
   const soundBtn = $("#sound-toggle");

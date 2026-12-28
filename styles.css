@@ -1,5 +1,19 @@
-/* VexelVault Winter 2027 — Unified Luxury Minimalist Design System (v10) */
+/* VexelVault Winter 2027 — Unified Luxury Minimalist Design System (v11 Motion + Sapphire Studio) */
 @layer reset, theme, base, components, utilities;
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vv-vt-out 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vv-vt-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes vv-vt-out { to { opacity: 0; transform: scale(0.992); } }
+  @keyframes vv-vt-in { from { opacity: 0; transform: scale(1.008); } }
+}
 
 @property --value {
   syntax: "<number>";
@@ -738,8 +752,24 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* Lightweight GPU Accents (zero layout thrash, zero popups!) */
+  /* Silky Compositor Animations & Scroll-Driven Reveals (Modern Web Guidance) */
   @media (prefers-reduced-motion: no-preference) {
+    @keyframes vv-aurora-drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1.03); }
+      50% { transform: translate3d(1.6%, -1.4%, 0) scale(1.07); }
+    }
+    @keyframes vv-rise-in {
+      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes vv-emblem-float {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+    @keyframes vv-scroll-reveal {
+      from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
     @keyframes vv-dot-breathe {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
@@ -759,6 +789,52 @@
     @keyframes vv-eq-bar {
       0%, 100% { transform: scaleY(0.3); }
       50% { transform: scaleY(1); }
+    }
+
+    html:not([data-motion="quiet"]) .aurora-bg { animation: vv-aurora-drift 18s ease-in-out infinite; }
+    html:not([data-motion="quiet"]) .hero-emblem-wrap { animation: vv-rise-in 0.56s var(--ease) both; }
+    html:not([data-motion="quiet"]) .hero-emblem { animation: vv-emblem-float 5.4s ease-in-out 0.6s infinite; }
+    html:not([data-motion="quiet"]) .hero .status-pill { animation: vv-rise-in 0.52s var(--ease) 0.06s both; }
+    html:not([data-motion="quiet"]) .hero .hero-title { animation: vv-rise-in 0.56s var(--ease) 0.12s both; }
+    html:not([data-motion="quiet"]) .hero .hero-sub { animation: vv-rise-in 0.56s var(--ease) 0.18s both; }
+    html:not([data-motion="quiet"]) .hero .hero-actions { animation: vv-rise-in 0.56s var(--ease) 0.24s both; }
+    html:not([data-motion="quiet"]) .hero .metric-ribbon { animation: vv-rise-in 0.56s var(--ease) 0.30s both; }
+    html:not([data-motion="quiet"]) .hero .surface-frame { animation: vv-rise-in 0.64s var(--ease) 0.34s both; }
+
+    /* Native Scroll-Driven Entry Reveal (compositor-only, progressive enhancement) */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      html:not([data-motion="quiet"]) .surface,
+      html:not([data-motion="quiet"]) .vpn-plat-card,
+      html:not([data-motion="quiet"]) .vpn-visual-banner,
+      html:not([data-motion="quiet"]) .faq-item {
+        animation: vv-scroll-reveal auto ease-out both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 36%;
+      }
+    }
+
+    /* Fallback class driven by IntersectionObserver when scroll-driven animations unsupported */
+    html.vv-io-reveal:not([data-motion="quiet"]) .vv-anim-item {
+      opacity: 0; transform: translate3d(0, 20px, 0) scale(0.985);
+      transition: opacity 0.48s var(--ease), transform 0.54s var(--ease);
+    }
+    html.vv-io-reveal:not([data-motion="quiet"]) .vv-anim-item.is-in {
+      opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Subtle desktop pointer sapphire specular spotlight (opacity-only compositor transition) */
+    @media (hover: hover) {
+      .surface, .vpn-plat-card { position: relative; overflow: hidden; }
+      .surface::before, .vpn-plat-card::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), rgba(125, 211, 252, 0.14), transparent 65%);
+        opacity: 0; transition: opacity 0.28s var(--ease);
+      }
+      html[data-theme="light"] .surface::before,
+      html[data-theme="light"] .vpn-plat-card::before {
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), rgba(37, 99, 235, 0.08), transparent 65%);
+      }
+      .surface:hover::before, .vpn-plat-card:hover::before { opacity: 1; }
     }
 
     html:not([data-motion="quiet"]) .vpn-orb-ring { animation: vv-spin-slow 20s linear infinite; }

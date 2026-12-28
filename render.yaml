@@ -40,6 +40,9 @@ services:
       - path: /*.png
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      - path: /sfx/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
       - path: /styles.css
         name: Cache-Control
         value: public, max-age=31536000, immutable
