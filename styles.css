@@ -149,6 +149,9 @@
   html.vv-paused *, html.vv-paused *::before, html.vv-paused *::after {
     animation-play-state: paused !important;
   }
+  /* Telegram Mini App Integration (Main site opens cleanly inside TG WebView) */
+  html.is-tg-webapp .garland, html.is-tg-webapp .vv-corner-tree { display: none !important; }
+  html.is-tg-webapp .dock-wrap { top: calc(8px + env(safe-area-inset-top, 0)); }
 }
 
 @layer components {

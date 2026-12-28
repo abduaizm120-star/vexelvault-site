@@ -1,12 +1,39 @@
 (() => {
   "use strict";
 
-  if ("TelegramWebviewProxy" in window || /(?:tgWebAppData|tgWebAppPlatform|tgWebAppVersion)=/.test(location.search + location.hash)) {
-    const s = document.createElement("script");
-    s.src = "https://telegram.org/js/telegram-web-app.js";
-    s.async = true;
-    s.onload = () => { try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch {} };
-    document.head.appendChild(s);
+  const isTgContext = "TelegramWebviewProxy" in window || /(?:tg=1|tgWebAppData=|tgWebAppPlatform=|tgWebAppVersion=)/.test(location.search + location.hash);
+  if (isTgContext) {
+    document.documentElement.classList.add("is-tg-webapp");
+    const initTgMiniApp = () => {
+      try {
+        const wa = window.Telegram?.WebApp;
+        if (!wa) return;
+        wa.ready();
+        wa.expand();
+        wa.setHeaderColor?.("#050f24");
+        wa.setBackgroundColor?.("#050f24");
+        // Preserve Mini App mode when jumping from Main Site -> VPN Portal
+        document.querySelectorAll('a[href="/vpn/"]').forEach((a) => a.setAttribute("href", "/vpn/?tg=1"));
+        // Pre-authenticate VPN session silently in background so /vpn/?tg=1 opens already signed in!
+        if (wa.initData && wa.initData.length > 16) {
+          fetch("/vpn/api/auth/tg-webapp", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", "X-VV-CSRF": "1" },
+            body: JSON.stringify({ init_data: wa.initData }),
+          }).catch(() => {});
+        }
+      } catch {}
+    };
+    if (window.Telegram?.WebApp) {
+      initTgMiniApp();
+    } else {
+      const s = document.createElement("script");
+      s.src = "https://telegram.org/js/telegram-web-app.js";
+      s.async = true;
+      s.onload = initTgMiniApp;
+      document.head.appendChild(s);
+    }
   }
 
   const I18N = {
