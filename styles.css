@@ -927,3 +927,29 @@
   .scrub-tabbar { inline-size: calc(100% - 20px); justify-content: space-between; }
   .scrub-tabbar a { padding: 7px 10px; font-size: 0.76rem; }
 }
+
+/* Telegram Mini App Instant SSO Bar (#8) */
+.tg-sso-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px auto 0;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+}
+.tg-sso-bar[hidden] { display: none; }
+.tg-sso-dot {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #3ad998; box-shadow: 0 0 10px rgba(58, 217, 152, 0.8);
+}
+.tg-sso-go {
+  padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 800;
+}
