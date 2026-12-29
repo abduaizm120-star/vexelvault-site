@@ -475,6 +475,43 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d && d.ok) { liveStatusData = d; renderLiveStatus(); } })
       .catch(() => {});
+
+    // Telegram Mini App Instant Pre-Auth (#8): Main Site opens first, warms session silently for 0-ms VPN Portal entry
+    const tgWa = window.Telegram?.WebApp;
+    if (tgWa && tgWa.initData && tgWa.initData.length > 16) {
+      try {
+        tgWa.ready();
+        tgWa.expand();
+        tgWa.setHeaderColor?.("#050f24");
+        tgWa.setBackgroundColor?.("#050f24");
+        tgWa.BackButton?.hide?.();
+        $$('a[href="https://vxl.duckdns.org/vpn/"]').forEach((a) => a.setAttribute("href", "https://vxl.duckdns.org/vpn/?tg=1"));
+      } catch {}
+      fetch("/vpn/api/auth/tg-webapp", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-VV-CSRF": "1" },
+        body: JSON.stringify({ init_data: tgWa.initData }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          if (!res || !res.ok || !res.user) return;
+          if (res.session_token) {
+            try { sessionStorage.setItem("vv_tg_sess", res.session_token); } catch {}
+          }
+          const bar = $("#tg-sso-bar"), txt = $("#tg-sso-txt");
+          if (bar && txt) {
+            const u = res.user;
+            const dl = u.is_forever ? "∞ VIP" : `${u.days_left || 0} ${lang === "uz" ? "kun" : (lang === "en" ? "days" : "дн.")}`;
+            const who = u.tg_username ? `@${u.tg_username}` : (u.display_name || "Telegram");
+            txt.textContent = lang === "uz"
+              ? `Avto-kirish: ${who} · ${dl}`
+              : (lang === "en" ? `Instant login: ${who} · ${dl}` : `Авто-вход: ${who} · ${dl}`);
+            bar.hidden = false;
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   applyLang(lang);
