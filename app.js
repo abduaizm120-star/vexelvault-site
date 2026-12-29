@@ -470,7 +470,10 @@
       });
     }
   }
-  fetch("/vpn/api/public/status", { cache: "no-store" })
+  const statusUrl = location.hostname.includes("onrender.com")
+    ? "https://vxl.duckdns.org/vpn/api/public/status"
+    : "/vpn/api/public/status";
+  fetch(statusUrl, { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => { if (d && d.ok) { liveStatusData = d; renderLiveStatus(); } })
     .catch(() => {});
@@ -630,12 +633,19 @@
       items.forEach((el) => io.observe(el));
     }
     if (!rm && matchMedia("(hover: hover)").matches) {
+      let glowRaf = 0, glowCard = null, glowX = 0, glowY = 0;
       document.addEventListener("pointermove", (e) => {
         const card = e.target.closest?.(".surface, .vpn-plat-card");
         if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${((e.clientX - r.left) / Math.max(1, r.width) * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${((e.clientY - r.top) / Math.max(1, r.height) * 100).toFixed(1)}%`);
+        glowCard = card; glowX = e.clientX; glowY = e.clientY;
+        if (glowRaf) return;
+        glowRaf = requestAnimationFrame(() => {
+          glowRaf = 0;
+          if (!glowCard || !glowCard.isConnected) return;
+          const r = glowCard.getBoundingClientRect();
+          glowCard.style.setProperty("--mx", `${((glowX - r.left) / Math.max(1, r.width) * 100).toFixed(1)}%`);
+          glowCard.style.setProperty("--my", `${((glowY - r.top) / Math.max(1, r.height) * 100).toFixed(1)}%`);
+        });
       }, { passive: true });
     }
   })();
