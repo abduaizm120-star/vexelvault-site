@@ -470,13 +470,12 @@
       });
     }
   }
-  const statusUrl = location.hostname.includes("onrender.com")
-    ? "https://vxl.duckdns.org/vpn/api/public/status"
-    : "/vpn/api/public/status";
-  fetch(statusUrl, { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => { if (d && d.ok) { liveStatusData = d; renderLiveStatus(); } })
-    .catch(() => {});
+  if (!location.hostname.includes("onrender.com")) {
+    fetch("/vpn/api/public/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.ok) { liveStatusData = d; renderLiveStatus(); } })
+      .catch(() => {});
+  }
 
   applyLang(lang);
 
